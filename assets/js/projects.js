@@ -25,17 +25,17 @@ window.PORTFOLIO_PROJECTS = [
       'Phân vùng nguồn và an toàn khi khởi động: tải dòng lớn hoặc đóng cắt (relay, LCD, camera) đặt trên các miền nguồn do firmware điều khiển, mặc định an toàn trong quá trình cấp nguồn và khởi động.'
     ],
     firmware: [
-      '<strong>Firmware test (C, ESP-IDF 6, FreeRTOS):</strong> LVGL 1024 × 600 chạy task riêng, màn JD9165 qua MIPI-DSI, cảm ứng GT911 qua I2C. Wi-Fi và BLE của ESP32-C6 qua ESP-Hosted SDIO, Ethernet RMII (LAN8742A) có DHCP, gửi dữ liệu qua MQTT. Nhận lệnh JSON qua USB để IoT HW Verifier test Wi-Fi, BLE và Ethernet.',
-      '<strong>Firmware SmartHome (ESPHome, LVGL):</strong> bản đang chạy thật. P4 làm gateway BLE cho 3 node, nhận sự kiện camera qua HTTP, điều khiển điều hòa và đèn ngủ bằng IR. Lịch và logic tự động chạy ngay trên gateway, vẫn hoạt động khi mất Home Assistant.',
-      '<strong>Giao diện SmartHome:</strong> thời tiết, điều hòa, đèn kèm cảm biến chuyển động, giám sát server NUC, điều khiển nhạc qua Music Assistant.'
+      '<strong>Firmware verify (C, ESP-IDF 6, FreeRTOS):</strong> LVGL 1024 × 600 trên task riêng, JD9165 qua MIPI-DSI, GT911 qua I2C. Wi-Fi / BLE từ ESP32-C6 qua ESP-Hosted SDIO, Ethernet RMII (LAN8742A) + DHCP, telemetry qua MQTT. Giao thức lệnh JSON qua USB cho IoT HW Verifier.',
+      '<strong>Firmware SmartHome (ESPHome, LVGL):</strong> gateway BLE cho 3 node, nhận sự kiện camera qua HTTP, điều khiển điều hòa và đèn ngủ bằng IR. Lịch và logic tự động chạy cục bộ, độc lập với Home Assistant.',
+      '<strong>HMI SmartHome:</strong> thời tiết, điều hòa, đèn + cảm biến chuyển động, giám sát server NUC, điều khiển Music Assistant.'
     ],
     validation: [
-      'Đo trở kháng các rail trước khi cấp nguồn, cấp nguồn qua bench supply giới hạn dòng, kiểm tra sụt áp và gợn sóng trước khi bật panel và tải.',
-      'Test chức năng bằng IoT HW Verifier (PC, PyQt): Wi-Fi scan / connect, BLE scan, Ethernet link + DHCP.'
+      'Đo trở kháng rail trước khi cấp nguồn, cấp nguồn qua bench supply giới hạn dòng, đo sụt áp và gợn sóng trước khi bật panel và tải.',
+      'Test chức năng bằng IoT HW Verifier (PyQt): Wi-Fi scan / connect, BLE scan, Ethernet link + DHCP.'
     ],
     outcome: [
-      'Hoàn thiện prototype Rev1.0: HMI, kết nối và I/O công nghiệp trên một board.',
-      'Đang chạy làm gateway SmartHome tại nhà, nối Home Assistant qua ESPHome API (128 entity).'
+      'Prototype Rev1.0: HMI, kết nối và I/O công nghiệp trên một board.',
+      'Vận hành thực tế làm gateway SmartHome, tích hợp Home Assistant qua ESPHome API (128 entity).'
     ],
     specs: [
       ['Platform', 'ESP32-P4 + ESP32-C6, RISC-V 2× 360 MHz, PSRAM 32 MB'],
@@ -457,31 +457,71 @@ window.PORTFOLIO_PROJECTS = [
     status: 'Prototype',
     tags: ['FIRMWARE', 'Computer Vision'],
     thumb: IMG + 'nodecam-flow.svg',
-    card: 'Firmware camera Wi-Fi trên ESP32-S3 và OV5640: phát video MJPEG, phát hiện chuyển động và nhận diện người ngay trên chip, gửi cảnh báo về gateway.',
-    overview: 'Camera giám sát trong nhà và lối vào, xử lý hình ảnh ngay trên ESP32-S3, không gửi video lên cloud. Dùng board Waveshare ESP32-S3-ETH, camera OV5640 và model nhận diện người của Espressif.',
+    card: 'Camera AI trên ESP32-S3 + OV5640: MJPEG, phát hiện chuyển động, nhận diện người on-device, gửi sự kiện về gateway SmartHome.',
+    overview: 'Camera giám sát xử lý ảnh trên ESP32-S3, video truyền nội bộ, không qua cloud. Waveshare ESP32-S3-ETH, OV5640, model nhận diện người ESP-DL.',
     credit: 'Firmware, tích hợp model AI, kết nối gateway.',
     challenges: [
-      '<strong>Chạy AI trên MCU:</strong> model INT8 chỉ chạy khi có chuyển động, tối đa 3 khung hình mỗi lần. Ảnh giải nén ở nửa kích thước, buffer đặt trong PSRAM.',
-      '<strong>Giảm báo nhầm:</strong> so sánh hai khung liên tiếp trên lưới 40 × 30, độ nhạy chỉnh được, sau đó mới xác nhận bằng model nhận diện người.'
+      '<strong>AI trên MCU:</strong> model INT8 chỉ chạy khi có chuyển động, tối đa 3 khung / lần, cooldown 30 s. JPEG giải nén 1/2, buffer trong PSRAM.',
+      '<strong>Lọc báo nhầm:</strong> so sánh ảnh cách nhau 0.5 s trên lưới 40 × 30, độ nhạy cấu hình được. Sự kiện người chỉ phát khi model đạt ≥ 60%.',
+      '<strong>Phơi sáng ban đêm:</strong> vòng điều khiển exposure / gain bằng phần mềm cho chế độ Auto / Night, thay AEC của OV5640 khi có nguồn sáng điểm.'
     ],
     firmware: [
-      '<strong>Nền tảng:</strong> C và C++ trên ESP-IDF, FreeRTOS. Phát hiện chuyển động, HTTP server và gửi sự kiện chạy ở các task riêng.',
-      '<strong>Camera:</strong> điều khiển OV5640, có chế độ ngày, đêm, trong nhà, ngoài trời và tự động chỉnh phơi sáng bằng phần mềm.',
-      '<strong>HTTP:</strong> phát MJPEG, chụp ảnh JPEG, chỉnh cấu hình từ trình duyệt và lưu vào NVS.',
-      '<strong>Gateway:</strong> tự tìm gateway trong mạng, gửi sự kiện chuyển động, có người và tín hiệu trạng thái mỗi 30 giây.'
+      '<strong>Nền tảng:</strong> C / C++ trên ESP-IDF, FreeRTOS; camera, motion, HTTP, gửi sự kiện tách task.',
+      '<strong>Camera:</strong> OV5640 tới 1280 × 720, 5 preset Day / Night / Auto / Indoor / Outdoor, chỉnh thông số qua HTTP.',
+      '<strong>HTTP:</strong> MJPEG cổng 81 cho Home Assistant; web UI, chụp ảnh, API cấu hình cổng 80.',
+      '<strong>Gateway:</strong> tự tìm gateway qua mDNS / UDP beacon, gửi sự kiện motion / person và heartbeat 30 s.',
+      '<strong>Provisioning:</strong> SoftAP để cấu hình Wi-Fi; Wi-Fi, địa chỉ gateway, độ nhạy, chế độ lưu NVS.'
     ],
     outcome: [
-      'Nhận diện người trên chip mất 0.8–0.95 giây mỗi khung 400 × 300.',
-      'Gửi sự kiện về gateway SmartHome qua HTTP.'
+      'Vận hành thực tế: sự kiện người điều khiển đèn tường và đèn ngủ qua gateway ESP32-P4, video hiển thị trên Home Assistant.',
+      'Nhận diện người 0.8–0.95 s / khung 400 × 300.'
     ],
     specs: [
       ['MCU', 'ESP32-S3, 16 MB flash, 8 MB PSRAM'],
-      ['Camera', 'OV5640, JPEG tới 1280 × 720'],
-      ['AI', 'Nhận diện người, model INT8, ngưỡng 60%'],
-      ['Kết nối', 'Wi-Fi, HTTP, mDNS'],
-      ['Phần mềm', 'ESP-IDF, FreeRTOS, ESP-DL']
+      ['Camera', 'OV5640 DVP, JPEG tới 1280 × 720'],
+      ['AI', 'Nhận diện người (ESP-DL pedestrian_detect), INT8'],
+      ['Kết nối', 'Wi-Fi, HTTP, mDNS, UDP beacon'],
+      ['Phần mềm', 'ESP-IDF, FreeRTOS, esp32-camera, ESP-DL']
     ],
     images: [{ src: IMG + 'nodecam-flow.svg', cap: 'Sơ đồ xử lý' }]
+  },
+  {
+    id: 'gwlite-assistant',
+    title: 'GW Lite AI Voice Assistant',
+    category: 'firmware',
+    status: 'Prototype',
+    tags: ['FIRMWARE', 'Voice AI'],
+    thumb: IMG + 'th-gwlite.webp',
+    card: 'Trợ lý giọng nói tiếng Việt trên ESP32-S3: wake word on-device, Home Assistant Assist + Gemini, màn cảm ứng 480 × 320, điều khiển thiết bị trong nhà và nhạc.',
+    overview: 'Thiết bị để bàn cho hệ SmartHome: nhận lệnh giọng nói, trả lời bằng giọng đọc, hiển thị trạng thái nhà. Board GWHomeLite (ESP32-S3 N16R8), mic INMP441, ampli MAX98357A, pin 2500 mAh.',
+    credit: 'Firmware, component C++ tùy biến, giao diện, tích hợp Home Assistant.',
+    challenges: [
+      '<strong>Audio full-duplex:</strong> mic và ampli chung một bus I2S 48 kHz; component decimation 48 → 16 kHz cấp audio cho wake word và Assist.',
+      '<strong>Tăng âm lượng loa nhỏ:</strong> component xử lý giọng nói trước ampli: high-pass 220 Hz, presence +6 dB tại 2.8 kHz, gain 18 dB, compressor và soft limiter; độ to cảm nhận tăng ~11 dB.',
+      '<strong>Ổn định khi phát:</strong> ghi flash (NVS) chỉ khi không phát âm thanh, loại bỏ gián đoạn DMA I2S do cache bị khóa khi ghi flash.',
+      '<strong>Cảm ứng điện trở:</strong> driver XPT2046 với hiệu chuẩn affine 6 hệ số, kiểm tra tính hợp lệ khi lưu, vùng biên 14 px chống chạm do vỏ đè.'
+    ],
+    firmware: [
+      '<strong>Nền tảng:</strong> ESPHome trên ESP-IDF, 4 component C++ tự viết: decimation mic, speech booster, touch, battery gauge.',
+      '<strong>Voice pipeline:</strong> micro_wake_word "Hey Mycroft" / "Hey Jarvis" chạy on-device, VAD, noise suppression, auto gain; audio gửi Home Assistant qua ESPHome API chỉ sau wake word hoặc khi chạm.',
+      '<strong>Home Assistant Assist:</strong> STT và hội thoại bằng Google Gemini, TTS tiếng Việt; thiết bị và kịch bản tiếng Việt (đèn, điều hòa, ổ cắm, bể cá, nhạc) cấp cho AI dưới dạng tool.',
+      '<strong>Hẹn giờ bằng giọng nói:</strong> đếm ngược trên màn hình, chuông báo phát từ file trên flash.',
+      '<strong>Giao diện LVGL:</strong> 4 trang Chờ / Trợ lý / Nhà / Cài đặt; giờ, thời tiết, trạng thái nhà, 8 ô điều khiển nhanh, âm lượng, độ nhạy mic, chọn wake word, test loa / mic, hiệu chuẩn cảm ứng.',
+      '<strong>Nguồn:</strong> MAX17055 đo dung lượng, điện áp, dòng pin; IP5306 quản lý sạc.'
+    ],
+    outcome: [
+      'Vận hành thực tế: điều khiển đèn, điều hòa, ổ cắm, bể cá qua gateway ESP32-P4 và phát nhạc YouTube Music qua Music Assistant bằng giọng nói tiếng Việt.',
+      'Màu giao diện đồng bộ với gateway ESP32-P4; đổi mô hình AI trong Home Assistant không cần nạp lại firmware.'
+    ],
+    specs: [
+      ['MCU', 'ESP32-S3 N16R8, 16 MB flash, 8 MB PSRAM'],
+      ['Màn hình', 'ILI9486 480 × 320 SPI, cảm ứng điện trở XPT2046'],
+      ['Audio', 'Mic I2S INMP441, ampli I2S MAX98357A'],
+      ['Nguồn', 'Pin Li-ion 2500 mAh, IP5306, gauge MAX17055'],
+      ['Kết nối', 'Wi-Fi, ESPHome API (mã hóa), OTA'],
+      ['Phần mềm', 'ESPHome, ESP-IDF, LVGL, Home Assistant, Gemini']
+    ],
+    images: [{ src: IMG + 'gwlite-run.webp', cap: 'Ảnh thực tế — trang Chờ: giờ, thời tiết, trạng thái nhà, nút gọi trợ lý' }]
   },
   {
     id: 'pcie-fpga',
