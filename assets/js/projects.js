@@ -16,7 +16,7 @@ window.PORTFOLIO_PROJECTS = [
     tags: ['IOT', 'Edge HMI'],
     thumb: IMG + 'th-egw32-p4.webp',
     thumbAI: true,
-    card: 'Gateway HMI công nghiệp / SmartHome màn 7″ cảm ứng: ESP32-P4, camera, Ethernet, Wi-Fi 6 / BLE / Zigbee, AI 24-bit, DI cách ly, relay, RS-485 hoặc CAN.',
+    card: 'Gateway HMI công nghiệp / SmartHome màn 7″ cảm ứng: ESP32-P4 + C6, camera, Ethernet, Wi-Fi 6 / BLE, AI 24-bit, DI cách ly, relay, RS-485 hoặc CAN.',
     overview: 'Board điều khiển trung tâm cho gateway HMI công nghiệp, SmartHome, tích hợp hiển thị, điều khiển, thu thập tín hiệu I/O công nghiệp và kết nối có dây / không dây.',
     credit: 'Kiến trúc, schematic, layout, bring-up.',
     challenges: [
@@ -25,19 +25,17 @@ window.PORTFOLIO_PROJECTS = [
       'Phân vùng nguồn và an toàn khi khởi động: tải dòng lớn hoặc đóng cắt (relay, LCD, camera) đặt trên các miền nguồn do firmware điều khiển, mặc định an toàn trong quá trình cấp nguồn và khởi động.'
     ],
     firmware: [
-      '<strong>HMI:</strong> viết bằng C trên ESP-IDF và FreeRTOS, giao diện LVGL 1024 × 600, màn JD9165 qua MIPI-DSI, cảm ứng GT911 qua I2C. LVGL chạy ở task riêng, tách khỏi task mạng và giao thức.',
-      '<strong>Kết nối:</strong> ESP32-P4 dùng Wi-Fi của ESP32-C6 qua ESP-Hosted trên bus SDIO, cập nhật firmware C6 trực tiếp từ P4. Ethernet RMII có DHCP, dữ liệu gửi lên server qua MQTT.',
-      '<strong>Firmware verify:</strong> nhận lệnh JSON từ PC qua USB, test Wi-Fi và Ethernet rồi trả kết quả về IoT HW Verifier.'
+      '<strong>Firmware test (C, ESP-IDF 6, FreeRTOS):</strong> LVGL 1024 × 600 chạy task riêng, màn JD9165 qua MIPI-DSI, cảm ứng GT911 qua I2C. Wi-Fi và BLE của ESP32-C6 qua ESP-Hosted SDIO, Ethernet RMII (LAN8742A) có DHCP, gửi dữ liệu qua MQTT. Nhận lệnh JSON qua USB để IoT HW Verifier test Wi-Fi, BLE và Ethernet.',
+      '<strong>Firmware SmartHome (ESPHome, LVGL):</strong> bản đang chạy thật. P4 làm gateway BLE cho 3 node, nhận sự kiện camera qua HTTP, điều khiển điều hòa và đèn ngủ bằng IR. Lịch và logic tự động chạy ngay trên gateway, vẫn hoạt động khi mất Home Assistant.',
+      '<strong>Giao diện SmartHome:</strong> thời tiết, điều hòa, đèn kèm cảm biến chuyển động, giám sát server NUC, điều khiển nhạc qua Music Assistant.'
     ],
     validation: [
-      'Kiểm tra nguồn và logic: đo trở kháng các rail trước khi cấp nguồn, cấp nguồn qua bench supply giới hạn dòng; kiểm tra sụt áp và gợn sóng các rail buck / LDO nuôi ESP32-P4 / C6 trước khi bật panel và tải.',
-      'Trình tự điều khiển panel: chuẩn bị sẵn sequence bật / tắt nguồn và tín hiệu điều khiển panel cho lớp firmware. Số liệu đo thực tế đang cập nhật trên board mẫu.',
-      'Kiểm tra chức năng bằng IoT HW Verifier (phần mềm PC tự viết, PyQt): firmware verify trên board giao tiếp JSONL qua USB, chạy đủ các test kết nối: Wi-Fi scan / connect, Ethernet link + DHCP.'
+      'Đo trở kháng các rail trước khi cấp nguồn, cấp nguồn qua bench supply giới hạn dòng, kiểm tra sụt áp và gợn sóng trước khi bật panel và tải.',
+      'Test chức năng bằng IoT HW Verifier (PC, PyQt): Wi-Fi scan / connect, BLE scan, Ethernet link + DHCP.'
     ],
     outcome: [
-      'Hoàn thiện prototype Rev1.0, đạt mục tiêu gom gọn HMI + kết nối + I/O công nghiệp trên một board.',
-      'Đang chạy thực tế làm gateway SmartHome: firmware ESPHome + LVGL trên màn 7″; C6 cấp Wi-Fi + BLE qua ESP-Hosted SDIO, điều khiển 3 node BLE (đèn tường, đèn bể cá, ổ cắm đo điện), nhận sự kiện từ camera qua HTTP, điều khiển điều hòa và đèn ngủ qua IR.',
-      'Kết nối Home Assistant qua ESPHome API (128 entity). Lịch và logic tự động chạy ngay trên gateway, vẫn hoạt động khi mất Home Assistant hoặc Wi-Fi.'
+      'Hoàn thiện prototype Rev1.0: HMI, kết nối và I/O công nghiệp trên một board.',
+      'Đang chạy làm gateway SmartHome tại nhà, nối Home Assistant qua ESPHome API (128 entity).'
     ],
     specs: [
       ['Platform', 'ESP32-P4 + ESP32-C6, RISC-V 2× 360 MHz, PSRAM 32 MB'],
@@ -50,6 +48,7 @@ window.PORTFOLIO_PROJECTS = [
       ['Phần mềm', 'KiCad']
     ],
     images: [
+      { src: IMG + 'p4-run.webp', cap: 'Ảnh thực tế — gateway chạy giao diện SmartHome "MT Home" (LVGL 1024 × 600), kết nối Home Assistant' },
       { src: IMG + 'p4-iso.webp', cap: '3D render' },
       { src: IMG + 'p4-top.webp', cap: '3D render — top: module ESP32-P4' },
       { src: IMG + 'p4-bot.webp', cap: '3D render — bottom: connector MIPI-DSI' },
