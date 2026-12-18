@@ -456,10 +456,10 @@ window.PORTFOLIO_PROJECTS = [
     category: 'firmware',
     status: 'Prototype',
     tags: ['FIRMWARE', 'Computer Vision'],
-    thumb: IMG + 'nodecam-flow.svg',
+    thumb: IMG + 'th-nodecam.webp',
     card: 'Camera AI trên ESP32-S3 + OV5640: MJPEG, phát hiện chuyển động, nhận diện người on-device, gửi sự kiện về gateway SmartHome.',
     overview: 'Camera giám sát xử lý ảnh trên ESP32-S3, video truyền nội bộ, không qua cloud. Waveshare ESP32-S3-ETH, OV5640, model nhận diện người ESP-DL.',
-    credit: 'Firmware, tích hợp model AI, kết nối gateway.',
+    credit: 'Firmware, tích hợp model AI, kết nối gateway, vỏ in 3D và giá xoay.',
     challenges: [
       '<strong>AI trên MCU:</strong> model INT8 chỉ chạy khi có chuyển động, tối đa 3 khung / lần, cooldown 30 s. JPEG giải nén 1/2, buffer trong PSRAM.',
       '<strong>Lọc báo nhầm:</strong> so sánh ảnh cách nhau 0.5 s trên lưới 40 × 30, độ nhạy cấu hình được. Sự kiện người chỉ phát khi model đạt ≥ 60%.',
@@ -481,9 +481,18 @@ window.PORTFOLIO_PROJECTS = [
       ['Camera', 'OV5640 DVP, JPEG tới 1280 × 720'],
       ['AI', 'Nhận diện người (ESP-DL pedestrian_detect), INT8'],
       ['Kết nối', 'Wi-Fi, HTTP, mDNS, UDP beacon'],
-      ['Phần mềm', 'ESP-IDF, FreeRTOS, esp32-camera, ESP-DL']
+      ['Phần mềm', 'ESP-IDF, FreeRTOS, esp32-camera, ESP-DL'],
+      ['Vỏ', 'In 3D, giá xoay chỉnh góc, đế bắt vít']
     ],
-    images: [{ src: IMG + 'nodecam-flow.svg', cap: 'Sơ đồ xử lý' }]
+    images: [
+      { src: IMG + 'nodecam-front.webp', cap: 'Ảnh thật — camera trên giá xoay' },
+      { src: IMG + 'nodecam-side.webp', cap: 'Ảnh thật — mặt bên' },
+      { src: IMG + 'nodecam-open.webp', cap: 'Ảnh thật — board trong vỏ' },
+      { src: IMG + 'nodecam-board.webp', cap: 'Board ESP32-S3-ETH + OV5640' },
+      { src: IMG + 'nodecam-3d-front.webp', cap: '3D render mặt trước' },
+      { src: IMG + 'nodecam-3d-back.webp', cap: '3D render mặt sau' },
+      { src: IMG + 'nodecam-flow.svg', cap: 'Sơ đồ xử lý' }
+    ]
   },
   {
     id: 'gwlite-assistant',
