@@ -903,47 +903,22 @@ window.PORTFOLIO_PROJECTS = [
       ['Relay', '2 kênh NO'],
       ['Fieldbus', '1 RS-485, tự chuyển hướng, trở 120 Ω chọn bằng jumper'],
       ['Mở rộng', '1 cổng I2C'],
-      ['HMI', 'LCD SPI cảm ứng qua FFC 20 chân, buzzer'],
+      ['HMI', 'LCD SPI cảm ứng hoặc module LED 7 đoạn 2 hàng × 3 số qua FFC 20 chân, buzzer'],
       ['Power', 'VIN đến 36 VDC hoặc USB, tự chuyển; nguồn cảm biến 12 V'],
       ['PCB', '2 lớp, 82 × 78 mm'],
       ['Phần mềm', 'KiCad']
     ],
     images: [
-      { src: IMG + 'eth-product.webp', cap: 'Node có màn hình và cảm biến đất' },
+      { src: IMG + 'seg7-device.webp', cap: 'Thiết bị nhiệt ẩm, module LED 7 đoạn' },
       { src: IMG + 'enode3-pcba.webp', cap: 'PCBA Rev3.0' },
       { src: IMG + 'enode3-iso.webp', cap: '3D render Rev3.0' },
       { src: IMG + 'enode3-top.webp', cap: '3D top' },
       { src: IMG + 'enode3-bot.webp', cap: '3D bottom' },
       { src: IMG + 'enode3-l1.webp', cap: 'Layout 2D L1 Top' },
-      { src: IMG + 'enode3-l2.webp', cap: 'Layout 2D L2 Bottom' }
-    ]
-  },
-  {
-    id: 'seg7',
-    title: 'LED 7-Segment Display Module',
-    category: 'iot',
-    status: 'Prototype',
-    tags: ['IOT', 'HMI'],
-    thumb: IMG + 'th-seg7.webp',
-    card: 'Module hiển thị mặt trước cho thiết bị đo nhiệt ẩm: 2 hàng × 3 số LED 7 đoạn, driver SPI, 2 LED trạng thái, nối board chính qua FFC 20 chân hoặc JST 8 chân.',
-    overview: 'Board hiển thị gắn sau mặt nạ vỏ: nhiệt độ và độ ẩm trên 2 hàng LED 7 đoạn, LED trạng thái MCU và mạng. Board chính ghi dữ liệu qua SPI, driver tự quét 8 digit.',
-    credit: 'Kiến trúc, schematic, layout, bring-up.',
-    specs: [
-      ['Hiển thị', '2 hàng × 3 số LED 7 đoạn đỏ, có dấu thập phân'],
-      ['Driver', 'LED driver SPI, quét 8 digit, dòng LED đặt bằng 1 điện trở'],
-      ['Trạng thái', '2 LED: MCU, mạng'],
-      ['Kết nối', 'FFC 20 chân hoặc JST PH 8 chân, mặt dưới'],
-      ['Nguồn', '5 V từ board chính'],
-      ['PCB', '2 lớp, 73.6 × 91.7 mm'],
-      ['Phần mềm', 'Altium Designer']
-    ],
-    images: [
-      { src: IMG + 'seg7-device.webp', cap: 'Thiết bị nhiệt ẩm 4G' },
-      { src: IMG + 'seg7-iso.webp', cap: '3D render Rev1.1' },
-      { src: IMG + 'seg7-top.webp', cap: '3D top' },
-      { src: IMG + 'seg7-bot.webp', cap: '3D bottom' },
-      { src: IMG + 'seg7-l1.webp', cap: 'Layout 2D L1 Top' },
-      { src: IMG + 'seg7-l2.webp', cap: 'Layout 2D L2 Bottom' }
+      { src: IMG + 'enode3-l2.webp', cap: 'Layout 2D L2 Bottom' },
+      { src: IMG + 'seg7-iso.webp', cap: '3D render module LED 7 đoạn' },
+      { src: IMG + 'seg7-top.webp', cap: 'Module LED 7 đoạn top' },
+      { src: IMG + 'seg7-bot.webp', cap: 'Module LED 7 đoạn bottom' }
     ]
   },
   {
