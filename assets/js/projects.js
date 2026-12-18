@@ -48,7 +48,7 @@ window.PORTFOLIO_PROJECTS = [
       ['Phần mềm', 'KiCad']
     ],
     images: [
-      { src: IMG + 'p4-run.webp', cap: 'Ảnh thực tế — gateway chạy giao diện SmartHome "MT Home" (LVGL 1024 × 600), kết nối Home Assistant' },
+      { src: IMG + 'p4-run.webp', cap: 'Gateway chạy giao diện SmartHome "MT Home" (LVGL 1024 × 600), kết nối Home Assistant' },
       { src: IMG + 'p4-iso.webp', cap: '3D render' },
       { src: IMG + 'p4-top.webp', cap: '3D render — top: module ESP32-P4' },
       { src: IMG + 'p4-bot.webp', cap: '3D render — bottom: connector MIPI-DSI' },
@@ -201,10 +201,10 @@ window.PORTFOLIO_PROJECTS = [
       { src: IMG + 'logger-3d.webp', cap: '3D render — mặt linh kiện: MCU, modem, khối nguồn' },
       { src: IMG + 'logger-3d-bot.webp', cap: '3D render — mặt connector: terminal, SIM, thẻ SD, BLE, anten' },
       { src: IMG + 'logger-layout.webp', cap: 'Layout — modem LTE, MCU và khối nguồn' },
-      { src: IMG + 'logger-pcba.webp', cap: 'Ảnh thật — PCBA trong vỏ IP67' },
-      { src: IMG + 'logger-batch.webp', cap: 'Ảnh thật — một lô logger trước khi giao' },
-      { src: IMG + 'logger-field1.webp', cap: 'Ảnh thật — lắp đặt và cấu hình ngoài hiện trường' },
-      { src: IMG + 'logger-field2.webp', cap: 'Ảnh thật — lắp tại điểm đo trên tuyến ống' }
+      { src: IMG + 'logger-pcba.webp', cap: 'PCBA trong vỏ IP67' },
+      { src: IMG + 'logger-batch.webp', cap: 'Một lô logger trước khi giao' },
+      { src: IMG + 'logger-field1.webp', cap: 'Lắp đặt và cấu hình ngoài hiện trường' },
+      { src: IMG + 'logger-field2.webp', cap: 'Lắp tại điểm đo trên tuyến ống' }
     ]
   },
   {
@@ -252,15 +252,15 @@ window.PORTFOLIO_PROJECTS = [
       ['Tool', 'Altium Designer']
     ],
     images: [
-      { src: IMG + 'bcm-rack.webp', cap: 'Ảnh thật — rack card, mỗi card một địa chỉ bus' },
-      { src: IMG + 'bcm-engineer.webp', cap: 'Ảnh thật — đo kiểm hệ thống trên bench trước khi bàn giao' },
+      { src: IMG + 'bcm-rack.webp', cap: 'Rack card, mỗi card một địa chỉ bus' },
+      { src: IMG + 'bcm-engineer.webp', cap: 'Đo kiểm hệ thống trên bench trước khi bàn giao' },
       { src: IMG + 'bcm-lp32.webp', cap: '3D render — card relay 32 kênh, 2 A' },
       { src: IMG + 'bcm-hp18.webp', cap: '3D render — card relay công suất cao 18 kênh, 20 A' },
       { src: IMG + 'bcm-main.webp', cap: '3D render — card main tích hợp giả lập tải, relay và Ethernet' },
       { src: IMG + 'bcm-gen1.webp', cap: '3D render — card main + khối giả lập tải' },
       { src: IMG + 'bcm-layout.webp', cap: 'Layout — card relay ma trận' },
-      { src: IMG + 'bcm-card-wired.webp', cap: 'Ảnh thật — card đi dây chạy thử' },
-      { src: IMG + 'bcm-scope.webp', cap: 'Ảnh thật — rack và oscilloscope khi debug' },
+      { src: IMG + 'bcm-card-wired.webp', cap: 'Card đi dây chạy thử' },
+      { src: IMG + 'bcm-scope.webp', cap: 'Rack và oscilloscope khi debug' },
       { src: IMG + 'bcm-bench-ai.webp', cap: 'Ảnh minh họa — loadbox nối BCM thật trên bench test' }
     ]
   },
@@ -457,6 +457,7 @@ window.PORTFOLIO_PROJECTS = [
     status: 'Prototype',
     tags: ['FIRMWARE', 'Computer Vision'],
     thumb: IMG + 'th-nodecam.webp',
+    thumbAI: true,
     card: 'Camera AI trên ESP32-S3 + OV5640: MJPEG, phát hiện chuyển động, nhận diện người on-device, gửi sự kiện về gateway SmartHome.',
     overview: 'Camera giám sát xử lý ảnh trên ESP32-S3, video truyền nội bộ, không qua cloud. Waveshare ESP32-S3-ETH, OV5640, model nhận diện người ESP-DL.',
     credit: 'Firmware, tích hợp model AI, kết nối gateway, vỏ in 3D và giá xoay.',
@@ -485,10 +486,10 @@ window.PORTFOLIO_PROJECTS = [
       ['Vỏ', 'In 3D, giá xoay chỉnh góc, đế bắt vít']
     ],
     images: [
-      { src: IMG + 'nodecam-front.webp', cap: 'Ảnh thật — camera trên giá xoay' },
-      { src: IMG + 'nodecam-side.webp', cap: 'Ảnh thật — mặt bên' },
-      { src: IMG + 'nodecam-open.webp', cap: 'Ảnh thật — board trong vỏ' },
-      { src: IMG + 'nodecam-board.webp', cap: 'Board ESP32-S3-ETH + OV5640' },
+      { src: IMG + 'nodecam-front.webp', cap: 'Camera trên giá xoay' },
+      { src: IMG + 'nodecam-side.webp', cap: 'Mặt bên' },
+      { src: IMG + 'nodecam-open.webp', cap: 'Board trong vỏ' },
+      { src: IMG + 'nodecam-esp32s3eth.webp', cap: 'Board ESP32-S3-ETH' },
       { src: IMG + 'nodecam-3d-front.webp', cap: '3D render mặt trước' },
       { src: IMG + 'nodecam-3d-back.webp', cap: '3D render mặt sau' },
       { src: IMG + 'nodecam-flow.svg', cap: 'Sơ đồ xử lý' }
@@ -501,9 +502,10 @@ window.PORTFOLIO_PROJECTS = [
     status: 'Prototype',
     tags: ['FIRMWARE', 'Voice AI'],
     thumb: IMG + 'th-gwlite.webp',
+    thumbAI: true,
     card: 'Trợ lý giọng nói tiếng Việt trên ESP32-S3: wake word on-device, Home Assistant Assist + Gemini, màn cảm ứng 480 × 320, điều khiển thiết bị trong nhà và nhạc.',
     overview: 'Thiết bị để bàn cho hệ SmartHome: nhận lệnh giọng nói, trả lời bằng giọng đọc, hiển thị trạng thái nhà. Board GWHomeLite (ESP32-S3 N16R8), mic INMP441, ampli MAX98357A, pin 2500 mAh.',
-    credit: 'Firmware, component C++ tùy biến, giao diện, tích hợp Home Assistant.',
+    credit: 'Board GWHomeLite: kiến trúc, schematic, layout, bring-up. Firmware, component C++ tùy biến, giao diện, tích hợp Home Assistant, vỏ in 3D.',
     challenges: [
       '<strong>Audio full-duplex:</strong> mic và ampli chung một bus I2S 48 kHz; component decimation 48 → 16 kHz cấp audio cho wake word và Assist.',
       '<strong>Tăng âm lượng loa nhỏ:</strong> component xử lý giọng nói trước ampli: high-pass 220 Hz, presence +6 dB tại 2.8 kHz, gain 18 dB, compressor và soft limiter; độ to cảm nhận tăng ~11 dB.',
@@ -528,9 +530,20 @@ window.PORTFOLIO_PROJECTS = [
       ['Audio', 'Mic I2S INMP441, ampli I2S MAX98357A'],
       ['Nguồn', 'Pin Li-ion 2500 mAh, IP5306, gauge MAX17055'],
       ['Kết nối', 'Wi-Fi, ESPHome API (mã hóa), OTA'],
+      ['PCB', '2 lớp, 66.5 × 60 mm'],
+      ['Vỏ', 'In 3D, giá để bàn'],
       ['Phần mềm', 'ESPHome, ESP-IDF, LVGL, Home Assistant, Gemini']
     ],
-    images: [{ src: IMG + 'gwlite-run.webp', cap: 'Ảnh thực tế — trang Chờ: giờ, thời tiết, trạng thái nhà, nút gọi trợ lý' }]
+    images: [
+      { src: IMG + 'gwlite-run.webp', cap: 'Giao diện trang Chờ' },
+      { src: IMG + 'gwlite-case.webp', cap: '3D render hộp' },
+      { src: IMG + 'gwlite-enclosure.webp', cap: '3D render hộp tách chi tiết' },
+      { src: IMG + 'gwlite-iso.webp', cap: '3D render' },
+      { src: IMG + 'gwlite-top.webp', cap: '3D top' },
+      { src: IMG + 'gwlite-bot.webp', cap: '3D bottom' },
+      { src: IMG + 'gwlite-l1.webp', cap: 'Layout 2D L1 Top' },
+      { src: IMG + 'gwlite-l2.webp', cap: 'Layout 2D L2 Bottom' }
+    ]
   },
   {
     id: 'pcie-fpga',
@@ -879,7 +892,7 @@ window.PORTFOLIO_PROJECTS = [
     ],
     outcome: [
       'Rev1.1 chạy đủ Ethernet, Wi-Fi và I/O; bản có màn hình đọc cảm biến đất 7 thông số và đẩy dữ liệu lên MQTT.',
-      'Rev3.0 hoàn thành thiết kế: ESP32-S3, 4 DI cách ly, terminal rút được 24 chân.'
+      'Rev3.0 đã có PCBA: ESP32-S3, 4 DI cách ly, terminal rút được 24 chân.'
     ],
     specs: [
       ['MCU', 'ESP32-S3-WROOM-1U'],
@@ -897,12 +910,40 @@ window.PORTFOLIO_PROJECTS = [
     ],
     images: [
       { src: IMG + 'eth-product.webp', cap: 'Node có màn hình và cảm biến đất' },
-      { src: IMG + 'arc-eth-node.webp', cap: 'PCBA Rev1.1' },
+      { src: IMG + 'enode3-pcba.webp', cap: 'PCBA Rev3.0' },
       { src: IMG + 'enode3-iso.webp', cap: '3D render Rev3.0' },
       { src: IMG + 'enode3-top.webp', cap: '3D top' },
       { src: IMG + 'enode3-bot.webp', cap: '3D bottom' },
       { src: IMG + 'enode3-l1.webp', cap: 'Layout 2D L1 Top' },
       { src: IMG + 'enode3-l2.webp', cap: 'Layout 2D L2 Bottom' }
+    ]
+  },
+  {
+    id: 'seg7',
+    title: 'LED 7-Segment Display Module',
+    category: 'iot',
+    status: 'Prototype',
+    tags: ['IOT', 'HMI'],
+    thumb: IMG + 'th-seg7.webp',
+    card: 'Module hiển thị mặt trước cho thiết bị đo nhiệt ẩm: 2 hàng × 3 số LED 7 đoạn, driver SPI, 2 LED trạng thái, nối board chính qua FFC 20 chân hoặc JST 8 chân.',
+    overview: 'Board hiển thị gắn sau mặt nạ vỏ: nhiệt độ và độ ẩm trên 2 hàng LED 7 đoạn, LED trạng thái MCU và mạng. Board chính ghi dữ liệu qua SPI, driver tự quét 8 digit.',
+    credit: 'Kiến trúc, schematic, layout, bring-up.',
+    specs: [
+      ['Hiển thị', '2 hàng × 3 số LED 7 đoạn đỏ, có dấu thập phân'],
+      ['Driver', 'LED driver SPI, quét 8 digit, dòng LED đặt bằng 1 điện trở'],
+      ['Trạng thái', '2 LED: MCU, mạng'],
+      ['Kết nối', 'FFC 20 chân hoặc JST PH 8 chân, mặt dưới'],
+      ['Nguồn', '5 V từ board chính'],
+      ['PCB', '2 lớp, 73.6 × 91.7 mm'],
+      ['Phần mềm', 'Altium Designer']
+    ],
+    images: [
+      { src: IMG + 'seg7-device.webp', cap: 'Thiết bị nhiệt ẩm 4G' },
+      { src: IMG + 'seg7-iso.webp', cap: '3D render Rev1.1' },
+      { src: IMG + 'seg7-top.webp', cap: '3D top' },
+      { src: IMG + 'seg7-bot.webp', cap: '3D bottom' },
+      { src: IMG + 'seg7-l1.webp', cap: 'Layout 2D L1 Top' },
+      { src: IMG + 'seg7-l2.webp', cap: 'Layout 2D L2 Bottom' }
     ]
   },
   {
@@ -933,8 +974,8 @@ window.PORTFOLIO_PROJECTS = [
       ['Variants', '4–20 mA, 4–20 mA cách ly, PT100, RS-485, I2C, nhiệt ẩm, siêu âm']
     ],
     images: [
-      { src: IMG + 'ble-product.webp', cap: 'Ảnh thật — cảm biến nhiệt ẩm trong vỏ' },
-      { src: IMG + 'ble-install.webp', cap: 'Ảnh thật — các node lắp thử trên bảng' },
+      { src: IMG + 'ble-product.webp', cap: 'Cảm biến nhiệt ẩm trong vỏ' },
+      { src: IMG + 'ble-install.webp', cap: 'Các node lắp thử trên bảng' },
       { src: IMG + 'ble-layout.webp', cap: 'Layout' }
     ]
   },
@@ -1131,8 +1172,8 @@ window.PORTFOLIO_PROJECTS = [
       ['Form', 'Rack 19″']
     ],
     images: [
-      { src: IMG + 'arc-ccu.webp', cap: 'Ảnh thật — loadbox rack 19″' },
-      { src: IMG + 'ccu-card.webp', cap: 'Ảnh thật — card trong rack' },
+      { src: IMG + 'arc-ccu.webp', cap: 'Loadbox rack 19″' },
+      { src: IMG + 'ccu-card.webp', cap: 'Card trong rack' },
       { src: IMG + 'ccu-layout.webp', cap: 'Layout' }
     ]
   },
@@ -1172,9 +1213,9 @@ window.PORTFOLIO_PROJECTS = [
       ['Tool', 'Altium Designer']
     ],
     images: [
-      { src: IMG + 'arc-mhu.webp', cap: 'Ảnh thật — PCBA với tải loa và tản nhiệt' },
-      { src: IMG + 'mhu-enclosure.webp', cap: 'Ảnh thật — board lắp trong hộp' },
-      { src: IMG + 'mhu-units.webp', cap: 'Ảnh thật — lô hộp trước khi bàn giao' },
+      { src: IMG + 'arc-mhu.webp', cap: 'PCBA với tải loa và tản nhiệt' },
+      { src: IMG + 'mhu-enclosure.webp', cap: 'Board lắp trong hộp' },
+      { src: IMG + 'mhu-units.webp', cap: 'Lô hộp trước khi bàn giao' },
       { src: IMG + 'mhu-layout.webp', cap: 'Layout' }
     ]
   }
