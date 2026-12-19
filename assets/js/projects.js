@@ -17,7 +17,7 @@ window.PORTFOLIO_PROJECTS = [
     thumb: IMG + 'th-egw32-p4.webp',
     thumbAI: true,
     card: 'Gateway HMI công nghiệp / SmartHome màn 7″ cảm ứng: ESP32-P4 + C6, camera, Ethernet, Wi-Fi 6 / BLE, AI 24-bit, DI cách ly, relay, RS-485 hoặc CAN.',
-    overview: 'Board điều khiển trung tâm cho gateway HMI công nghiệp, SmartHome, tích hợp hiển thị, điều khiển, thu thập tín hiệu I/O công nghiệp và kết nối có dây / không dây.',
+    overview: 'Gateway SmartHome màn cảm ứng 7″ dùng ESP32-P4 + ESP32-C6, tích hợp 6 AI 24-bit, 4 DI cách ly, 2 relay. Firmware SmartHome bằng ESPHome + LVGL: giao diện 1024 × 600 qua MIPI-DSI, Wi-Fi / BLE qua ESP32-C6 (ESP-Hosted SDIO), tích hợp Home Assistant.',
     credit: 'Kiến trúc, schematic, layout, bring-up.',
     challenges: [
       'Quản lý rail nguồn và trình tự bật / tắt panel MIPI: panel cần 4 rail bias bật đúng thứ tự với logic giao tiếp 1.8 V, trong khi MCU chạy logic 3.3 V. Dùng IC bias có sequencer tích hợp kết hợp load switch phía đầu vào để cô lập và reset khi fault latch; reset panel đi qua mạch dịch mức open-drain.',
@@ -42,9 +42,10 @@ window.PORTFOLIO_PROJECTS = [
       ['HMI', '7″ 1024 × 600 MIPI-DSI (JD9165), cảm ứng điện dung GT911'],
       ['Camera', 'MIPI-CSI 2 lane'],
       ['Wired', 'Ethernet 10/100, RS-485 hoặc CAN'],
-      ['Wireless', 'Wi-Fi 6, BLE 5, Zigbee / Thread'],
+      ['Wireless', 'Wi-Fi 6, BLE 5 qua ESP32-C6 (ESP-Hosted SDIO)'],
       ['I/O', '6 AI 24-bit (4–20 mA / 0–10 V), 4 DI cách ly, 2 relay, nguồn cảm biến 12 V'],
       ['Power', '9–36 VDC'],
+      ['Firmware', 'ESPHome + LVGL, Home Assistant API'],
       ['Phần mềm', 'KiCad']
     ],
     images: [
