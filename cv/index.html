@@ -41,7 +41,7 @@
   .page:last-child { page-break-after: auto; break-after: auto; }
   @media print { body { background: #fff; } .page { margin: 0; } }
 
-  aside { background: var(--side); padding: 10mm 7mm 8mm 9mm; border-right: 1px solid var(--line); }
+  aside { background: var(--side); padding: 9mm 7mm 6mm 9mm; border-right: 1px solid var(--line); }
   main { padding: 10mm 11mm 8mm 9mm; }
 
   .mono { font-family: "JetBrains Mono", Consolas, monospace; }
@@ -53,12 +53,12 @@
     font-size: 8pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--accent); margin: 4mm 0 2mm; padding-bottom: 1mm; border-bottom: 1.5px solid var(--accent);
   }
-  aside h2 { margin-top: 4.5mm; }
+  aside h2 { margin-top: 3.5mm; }
   aside h2:first-child { margin-top: 0; }
   .avatar-wrap {
-    width: 31mm;
-    height: 31mm;
-    margin: 0 auto 3.5mm;
+    width: 28mm;
+    height: 28mm;
+    margin: 0 auto 3mm;
     border-radius: 50%;
     overflow: hidden;
     background: linear-gradient(180deg, #e5ebee 0%, #d3dce1 100%);
@@ -72,13 +72,13 @@
     display: block;
   }
 
-  .contact li { list-style: none; display: grid; gap: 0.2mm; margin-bottom: 1.8mm; }
+  .contact li { list-style: none; display: grid; gap: 0.1mm; margin-bottom: 1.4mm; }
   .contact .k { font-size: 7pt; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
   .contact a, .contact span { color: var(--ink); text-decoration: none; font-size: 8.2pt; }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 1.3mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.1mm; }
   .chip { font-size: 7.6pt; padding: 0.6mm 1.8mm; border: 1px solid #c8ced4; border-radius: 1mm; background: #fff; }
-  .sub { font-size: 7.4pt; font-weight: 600; color: var(--muted); margin: 2.2mm 0 1.2mm; text-transform: uppercase; letter-spacing: 0.06em; }
+  .sub { font-size: 7.4pt; font-weight: 600; color: var(--muted); margin: 1.9mm 0 1.1mm; text-transform: uppercase; letter-spacing: 0.06em; }
   .sub:first-of-type { margin-top: 0; }
 
   .plain li { list-style: none; margin-bottom: 1.4mm; padding-left: 3mm; position: relative; }
@@ -111,6 +111,7 @@
   .t-prod { background: var(--accent); color: #fff; }
   .t-proto { background: #f6ebe0; color: #8a5323; }
   .t-design { border: 1px dashed #9aa3ad; color: var(--muted); }
+  .t-personal { background: #ece8f5; color: #5b4a99; }
   .project .stack { font-family: "JetBrains Mono", monospace; font-size: 7.2pt; color: var(--muted); margin: 0.5mm 0 0.6mm; }
   .project ul { padding-left: 3.6mm; }
   .project li { margin-bottom: 0.6mm; }
@@ -127,6 +128,7 @@
     <div class="avatar-wrap"><img src="./avatar.png" alt="Hồ Mạnh Tình"></div>
     <h2>Liên hệ</h2>
     <ul class="contact">
+      <li><span class="k">Ngày sinh</span><span>02/11/1997</span></li>
       <li><span class="k">Điện thoại / Zalo</span><span>035 312 3920</span></li>
       <li><span class="k">Email</span><a href="mailto:homanhtinh9201@gmail.com">homanhtinh9201@gmail.com</a></li>
       <li><span class="k">Portfolio</span><a href="https://homanhtinh9201.github.io/portfolio-embedded-iot/">homanhtinh9201.github.io/<br>portfolio-embedded-iot</a></li>
@@ -134,9 +136,13 @@
     </ul>
 
     <h2>Kỹ thuật</h2>
-    <p class="sub">Firmware</p>
+    <p class="sub">Phần cứng</p>
     <div class="chips">
-      <span class="chip">C / C++</span><span class="chip">ESP-IDF</span><span class="chip">FreeRTOS</span><span class="chip">STM32 HAL</span><span class="chip">LVGL</span><span class="chip">ESP-DL</span>
+      <span class="chip">Schematic</span><span class="chip">PCB tới 6 lớp</span><span class="chip">Buck / Boost / Flyback</span><span class="chip">4–20 mA</span><span class="chip">DI/DO cách ly</span>
+    </div>
+    <p class="sub">Vi điều khiển</p>
+    <div class="chips">
+      <span class="chip">ESP32-S3 / C5 / C6 / P4</span><span class="chip">STM32 L4 / G4 / U5</span>
     </div>
     <p class="sub">Giao thức</p>
     <div class="chips">
@@ -146,13 +152,9 @@
     <div class="chips">
       <span class="chip">Ethernet</span><span class="chip">Wi-Fi</span><span class="chip">BLE</span><span class="chip">Zigbee</span><span class="chip">LoRa</span><span class="chip">LTE Cat.1</span>
     </div>
-    <p class="sub">Vi điều khiển</p>
+    <p class="sub">Firmware</p>
     <div class="chips">
-      <span class="chip">ESP32-S3 / C5 / C6 / P4</span><span class="chip">STM32 L4 / G4 / U5</span>
-    </div>
-    <p class="sub">Phần cứng</p>
-    <div class="chips">
-      <span class="chip">Schematic</span><span class="chip">PCB tới 6 lớp</span><span class="chip">Buck / Boost / Flyback</span><span class="chip">4–20 mA</span><span class="chip">DI/DO cách ly</span>
+      <span class="chip">C / C++</span><span class="chip">ESP-IDF</span><span class="chip">FreeRTOS</span><span class="chip">STM32 HAL</span><span class="chip">LVGL</span><span class="chip">ESP-DL</span>
     </div>
 
     <h2>Công cụ</h2>
@@ -175,9 +177,9 @@
     <h1>Hồ Mạnh Tình</h1>
     <p class="role">Embedded / IoT Hardware Engineer</p>
     <p class="summary">
-      7 năm kinh nghiệm phần cứng điện tử và IoT công nghiệp: thiết kế mạch, layout PCB, firmware C/C++ trên
-      ESP32 / STM32 và phần mềm kiểm thử phần cứng bằng Python. Trực tiếp bring-up gateway, node cảm biến,
-      data logger và thiết bị test ECU ô tô.
+      Kỹ sư Embedded / IoT Hardware Engineer 7 năm kinh nghiệm trong phần cứng điện tử bao gồm: gia công, lắp ráp,
+      thiết kế PCB, firmware kiểm thử / verify; trực tiếp triển khai và bring-up nhiều dự án thực tế từ Industrial IoT / Edge
+      đến các hệ thống giả lập và kiểm thử phần cứng Automotive ECU Validation.
     </p>
 
     <h2>Kinh nghiệm</h2>
@@ -201,27 +203,23 @@
     </div>
 
     <ul class="exp-skills">
-      <li><b>Firmware &amp; kiểm thử phần cứng:</b> Viết firmware <b>C/C++</b> trên ESP-IDF, FreeRTOS và STM32 HAL để kiểm tra từng khối của board: GPIO, ADC, <b>UART, SPI, I2C, RS-485 Modbus RTU, Ethernet, Wi-Fi, BLE, Zigbee, 4G, MQTT</b>; viết phần mềm test trên PC bằng <b>Python</b> / PyQt6.</li>
-      <li><b>Thiết kế mạch &amp; layout PCB:</b> Phân tích yêu cầu, chọn linh kiện, thiết kế nguồn, mạch bảo vệ và chống nhiễu; layout tới 6 lớp có kiểm soát trở kháng bằng Altium Designer và KiCad.</li>
-      <li><b>Bring-up:</b> Cấp nguồn an toàn, nạp firmware, gỡ lỗi phần cứng và giao tiếp bằng oscilloscope, logic analyzer.</li>
-      <li><b>Sản xuất &amp; đội nhóm:</b> Chuyển giao Gerber, BOM, Pick &amp; Place, làm việc với nhà gia công PCBA, triển khai quy trình test sản xuất và hướng dẫn kỹ thuật viên.</li>
+      <li><b>Kiến trúc &amp; Schematic:</b> Phân tích yêu cầu, chọn linh kiện, thiết kế power tree (Buck/Boost/Flyback, PMIC sequencing), mạch bảo vệ &amp; chống nhiễu.</li>
+      <li><b>Layout PCB multi-layer:</b> Stack-up tới 6 lớp kiểm soát trở kháng (50/55 Ω SE, 90/100 Ω diff), tối ưu SI/PI, EMC, nhiệt và DFM cho bus tốc độ cao (LPDDR4/DDR3, PCIe Gen2 ×4, USB 3.0, MIPI DSI/CSI, LVDS, HDMI, GbE).</li>
+      <li><b>Bring-up:</b> Cấp nguồn an toàn, gỡ lỗi bằng oscilloscope, logic analyzer.</li>
+      <li><b>Firmware &amp; kiểm thử phần cứng:</b> Viết firmware <b>C/C++</b> trên ESP-IDF, FreeRTOS và STM32 HAL để kiểm tra từng khối của board: GPIO, ADC, <b>UART, SPI, I2C, RS-485 Modbus RTU, Ethernet, Wi-Fi, BLE, Zigbee, 4G, MQTT</b>; viết phần mềm test trên PC phục vụ quy trình automation test / verify phần cứng.</li>
+      <li><b>Sản xuất &amp; Đội nhóm:</b> Chuyển giao hồ sơ sản xuất (Gerber, BOM, Pick &amp; Place), làm việc với nhà gia công PCBA, triển khai quy trình QC sản xuất và hướng dẫn kỹ thuật viên.</li>
     </ul>
 
     <h2>Dự án tiêu biểu</h2>
     <div class="project">
-      <div class="project-head"><h3>IoT HW Verifier</h3><span class="tag t-service">In service</span></div>
-      <p class="stack">C · ESP-IDF · FreeRTOS · STM32 HAL · Python / PyQt6</p>
-      <ul><li>Công cụ kiểm tra phần cứng IoT: phần mềm PC điều khiển firmware verify trên board qua cổng COM, test GPIO, ADC, RS-485, Ethernet, Wi-Fi, MQTT, 4G, LoRa. Dùng cho board ESP32-S3, C5, C6, P4 và STM32U5.</li></ul>
-    </div>
-    <div class="project">
-      <div class="project-head"><h3>ESP32-P4 7″ MIPI HMI Gateway</h3><span class="tag t-proto">Prototype</span></div>
-      <p class="stack">ESP32-P4/C6 · LVGL · MIPI-DSI · Ethernet · Wi-Fi 6/BLE · RS-485/CAN</p>
+      <div class="project-head"><h3>ESP32-P4 7″ MIPI HMI Gateway</h3><span class="tag t-personal">Dự án cá nhân</span></div>
+      <p class="stack">ESP32-P4/C6 · LVGL · MIPI-DSI/CSI · Ethernet · Wi-Fi 6/BLE · RS-485/CAN</p>
       <ul><li>Thiết kế phần cứng gateway màn cảm ứng 7″ với 6 AI 24-bit, 4 DI cách ly, 2 relay. Firmware HMI bằng LVGL trên FreeRTOS, Wi-Fi qua ESP32-C6, gửi dữ liệu qua MQTT; đang chạy SmartHome với ESPHome.</li></ul>
     </div>
     <div class="project">
-      <div class="project-head"><h3>Modbus IoT Gateway</h3><span class="tag t-proto">Prototype</span></div>
-      <p class="stack">ESP32-C5 · RS-485 Modbus RTU · Ethernet · Wi-Fi 6 · MQTT · DIN rail</p>
-      <ul><li>Thiết kế mạch, PCB 2 lớp và firmware gateway đưa dữ liệu Modbus RTU, DI và 4–20 mA lên ThingsBoard; tự chuyển từ Ethernet sang Wi-Fi khi mất kết nối.</li></ul>
+      <div class="project-head"><h3>ESP32-S3 Dual-Radio Edge Gateway</h3><span class="tag t-proto">Prototype</span></div>
+      <p class="stack">ESP32-S3 + C6 · Zigbee · LoRa · LTE Cat.1 · RS-485/CAN · MQTT</p>
+      <ul><li>Thiết kế mạch, PCB và firmware gateway I/O công nghiệp: Ethernet, Wi-Fi/BLE, Zigbee qua co-processor ESP32-C6, LoRa, 4G; 4 AI 24-bit, 6 DI / 6 DO cách ly, 2 relay, RS-485 cách ly hoặc CAN, HMI 3.5″.</li></ul>
     </div>
     <div class="project">
       <div class="project-head"><h3>Data Logger 4G</h3><span class="tag t-prod">Production</span></div>
@@ -234,9 +232,9 @@
       <ul><li>Thiết kế phần cứng hệ thống rack giả lập tải và tạo lỗi để kiểm thử BCM ô tô, điều khiển từ PC; bàn giao 2 phiên bản cho khách hàng OEM.</li></ul>
     </div>
     <div class="project">
-      <div class="project-head"><h3>NodeCam AI Camera</h3><span class="tag t-proto">Prototype</span></div>
-      <p class="stack">ESP32-S3 · OV5640 · C/C++ · ESP-DL · Wi-Fi · HTTP</p>
-      <ul><li>Firmware camera phát MJPEG, phát hiện chuyển động và nhận diện người ngay trên chip, gửi cảnh báo về gateway.</li></ul>
+      <div class="project-head"><h3>SoM MPU MP2</h3><span class="tag t-design">Design</span></div>
+      <p class="stack">STM32MP257F · LPDDR4 · eMMC · 2× GbE · MIPI CSI/DSI · USB 3.0/PCIe · 6 lớp</p>
+      <ul><li>Thiết kế SoM Embedded Linux 55 × 40 mm theo pinout Raspberry Pi CM5: LPDDR4, eMMC, PMIC, 2 cổng GbE, MIPI CSI/DSI, USB 3.0 hoặc PCIe trên PCB 6 lớp kiểm soát trở kháng, 341 linh kiện.</li></ul>
     </div>
   </main>
 </div>
