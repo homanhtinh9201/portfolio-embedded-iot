@@ -3,7 +3,7 @@
 (function () {
   const projects = window.PORTFOLIO_PROJECTS || [];
   const categories = window.PORTFOLIO_CATEGORIES || [];
-  const CONTACT_EMAIL = 'homanhtinh9201@gmail.com';
+  const CONTACT_EMAIL = 'homanhtinhcto@gmail.com';
 
   const categoryLabel = (id) => {
     const found = categories.find((c) => c.id === id);
