@@ -16,6 +16,7 @@
     if (s.includes('design')) return ' is-design';
     if (s.includes('dvt') || s.includes('evt') || s.includes('pilot')) return ' is-dvt';
     if (s.includes('proto') || s.includes('poc')) return ' is-proto';
+    if (s.includes('cá nhân')) return ' is-personal';
     return ' is-lab';
   };
 
@@ -216,7 +217,7 @@
   document.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', () => closeDrawer()));
 
   window.addEventListener('keydown', (e) => {
-    if (!drawer || drawer.hidden) return;
+    if (!drawer || drawer.hidden || document.querySelector('.lightbox:not([hidden])')) return;
     if (e.key === 'Escape') {
       closeDrawer();
       return;
@@ -391,6 +392,71 @@
     const openBtn = e.target.closest('[data-open]');
     if (openBtn) openProject(openBtn.getAttribute('data-open'));
   });
+
+  /* Lightbox — click a drawer image to view it full screen */
+  const lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.hidden = true;
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.innerHTML = `<button type="button" class="lightbox-close" aria-label="Đóng">×</button>
+    <button type="button" class="lightbox-prev" aria-label="Ảnh trước">‹</button>
+    <img alt="">
+    <p class="lightbox-cap"></p>
+    <button type="button" class="lightbox-next" aria-label="Ảnh sau">›</button>`;
+  document.body.appendChild(lb);
+  const lbImg = lb.querySelector('img');
+  const lbCap = lb.querySelector('.lightbox-cap');
+  let lbItems = [];
+  let lbIdx = 0;
+  const lbShow = (i) => {
+    lbIdx = (i + lbItems.length) % lbItems.length;
+    const fig = lbItems[lbIdx];
+    const im = fig.querySelector('img');
+    const cap = fig.querySelector('figcaption');
+    lbImg.src = im.currentSrc || im.src;
+    lbImg.alt = im.alt;
+    lbCap.innerHTML = `${cap ? cap.textContent : ''}<span class="lightbox-count">${lbIdx + 1} / ${lbItems.length}</span>`;
+    const multi = lbItems.length > 1;
+    lb.querySelector('.lightbox-prev').hidden = !multi;
+    lb.querySelector('.lightbox-next').hidden = !multi;
+  };
+  const lbClose = () => {
+    lb.hidden = true;
+    lbImg.removeAttribute('src');
+  };
+  if (drawerBody) {
+    drawerBody.addEventListener('click', (e) => {
+      const im = e.target.closest('.drawer-gallery img');
+      if (!im) return;
+      lbItems = [...drawerBody.querySelectorAll('.drawer-gallery figure')];
+      lb.hidden = false;
+      lbShow(lbItems.indexOf(im.closest('figure')));
+      lb.querySelector('.lightbox-close').focus();
+    });
+  }
+  lb.addEventListener('click', (e) => {
+    if (e.target.closest('.lightbox-prev')) lbShow(lbIdx - 1);
+    else if (e.target.closest('.lightbox-next')) lbShow(lbIdx + 1);
+    else if (e.target.closest('.lightbox-close') || e.target === lb) lbClose();
+  });
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') lbClose();
+      else if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
+      else if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
+      else if (e.key !== 'Tab') return;
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        return;
+      }
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    },
+    true
+  );
 
   syncFromHash();
 })();

@@ -1,7 +1,7 @@
 /** Portfolio v2 — dữ liệu dự án
  *  thumb: ảnh bìa (thumbAI: true → ảnh minh họa AI, có nhãn trên card).
  *  images: ảnh thật / render CAD; logo công ty trên render 2D-3D đã che.
- *  status: Production · In service · Prototype · Design (hiển thị tiếng Việt trong script.js)
+ *  status: Production · In service · Prototype · Design · Dùng nội bộ · Dự án cá nhân
  */
 const IMG = './assets/images/';
 
@@ -12,7 +12,7 @@ window.PORTFOLIO_PROJECTS = [
     title: 'ESP32-P4 7″ MIPI HMI Gateway',
     category: 'iot',
     featured: true,
-    status: 'Prototype',
+    status: 'Dự án cá nhân',
     tags: ['IOT', 'Edge HMI'],
     thumb: IMG + 'th-egw32-p4.webp',
     thumbAI: true,
@@ -59,37 +59,37 @@ window.PORTFOLIO_PROJECTS = [
     id: 'hw-verifier',
     title: 'IoT HW Verifier',
     category: 'software',
-    status: 'In service',
+    status: 'Dùng nội bộ',
     tags: ['PC App', 'Firmware', 'Test Tool'],
     thumb: IMG + 'th-verifier.webp',
     stack: ['Python', 'PyQt6', 'C', 'ESP-IDF', 'STM32 HAL'],
     points: [
       'Một phần mềm cho nhiều board, khai báo bằng YAML',
       'Test GPIO, ADC, RS-485, Ethernet, Wi-Fi, BLE, Zigbee, 4G',
-      'Firmware verify trên ESP32-S3, C5, C6, P4 và STM32U5'
+      'Firmware verify trên ESP32-S3, C5, C6, P4 và STM32U575'
     ],
     card: 'Bộ công cụ kiểm tra phần cứng IoT: phần mềm PC viết bằng Python / PyQt6 và firmware verify viết bằng C trên board, test GPIO, ADC, RS-485, Ethernet, Wi-Fi, BLE, Zigbee, LoRa, 4G.',
-    overview: 'Công cụ kiểm tra phần cứng ngay trên board sản phẩm, không cần jig riêng: PC gửi lệnh qua cổng COM, firmware verify trên board thực hiện và trả kết quả. Dùng khi bring-up board mới và kiểm tra board sau lắp ráp, cho các gateway ESP32-P4, ESP32-S3, Modbus ESP32-C5, gateway STM32U5 và các node cảm biến.',
+    overview: 'Công cụ kiểm tra phần cứng ngay trên board sản phẩm, không cần jig chuyên dụng: PC gửi lệnh qua cổng COM, firmware verify trên board thực hiện và trả kết quả. RS-485 được kiểm tra chéo bằng module USB-RS485 phổ thông. Dùng khi bring-up board mới và kiểm tra board sau lắp ráp, cho các gateway ESP32-P4, ESP32-S3, gateway Modbus ESP32-C5, gateway STM32U575 và các node cảm biến ESP32-C6.',
     credit: 'Phần mềm PC, giao thức, firmware verify trên từng board.',
     challenges: [
-      '<strong>Một phần mềm cho nhiều board:</strong> mỗi board khai báo bằng một file YAML gồm danh sách chân, số kênh, kết nối và bài test. Giao diện tự tạo theo file này, thêm board mới không phải sửa phần mềm PC.',
+      '<strong>Một phần mềm cho nhiều board:</strong> mỗi board khai báo bằng một file YAML gồm danh sách chân, số kênh, kết nối và bài test. Giao diện tự tạo theo file này, board mới dùng các chức năng sẵn có thì chỉ cần thêm file cấu hình.',
       '<strong>Test RS-485 hai chiều:</strong> PC làm Modbus master qua USB-RS485, đồng thời đọc trạng thái slave qua cổng COM của board để đối chiếu dữ liệu hai đầu.'
     ],
     firmware: [
       '<strong>ESP32:</strong> C trên ESP-IDF và FreeRTOS cho ESP32-S3, C5, C6 và P4.',
-      '<strong>STM32:</strong> C trên STM32 HAL cho STM32U575, gồm GPIO, UART, USB CDC, modem 4G và module LoRa qua lệnh AT.',
-      '<strong>Giao thức:</strong> mỗi bản tin là một dòng JSON. Board báo tên và phiên bản firmware khi kết nối, trả tiến độ và kết quả PASS / FAIL của từng bài test.',
-      '<strong>Xử lý lệnh:</strong> task nhận và task thực thi tách riêng qua queue, lệnh dài như quét Wi-Fi không chặn đường truyền.'
+      '<strong>STM32:</strong> C trên STM32 HAL cho STM32U575, chạy vòng lặp hợp tác không chặn, gồm GPIO, UART, USB CDC, modem 4G và module LoRa qua lệnh AT.',
+      '<strong>Giao thức:</strong> mỗi bản tin là một dòng JSON. Board báo tên và phiên bản firmware khi kết nối, trả trạng thái và kết quả của từng lệnh.',
+      '<strong>Xử lý lệnh (ESP32):</strong> task nhận và task thực thi tách riêng qua queue, lệnh dài như quét Wi-Fi không chặn đường truyền.'
     ],
     validationTitle: 'Bài test',
     validation: [
       'GPIO: đọc DI, điều khiển DO và relay, đọc lại trạng thái, PWM, đếm xung.',
-      'ADC: đọc từng kênh, vẽ đồ thị theo thời gian, hiệu chuẩn và lưu hệ số vào board.',
-      'RS-485: loopback, ghi FC06 và FC16 rồi đọc lại bằng FC03, đọc FC04.',
-      'Kết nối: Ethernet link và DHCP, Wi-Fi scan và kết nối, MQTT, 4G, LoRa, Zigbee, BLE.'
+      'ADC: đọc từng kênh, vẽ đồ thị theo thời gian, hiệu chuẩn; uGW và eNode32 lưu hệ số vào board.',
+      'RS-485: ghi FC06 và FC16 rồi đọc lại bằng FC03, đọc FC04.',
+      'Kết nối: Ethernet link và DHCP, Wi-Fi scan và kết nối, MQTT, 4G, LoRa (STM32U575), Zigbee, BLE và Thread (ESP32-C6).'
     ],
     outcome: [
-      'Dùng để bring-up và kiểm tra các board ESP32-P4, ESP32-S3, ESP32-C5, ESP32-C6 và STM32U5.',
+      'Dùng để bring-up và kiểm tra các board ESP32-P4, ESP32-S3, ESP32-C5, ESP32-C6 và STM32U575.',
       'Cấu hình Wi-Fi, MQTT và hiệu chuẩn analog trên cùng một giao diện.'
     ],
     specs: [
@@ -98,21 +98,21 @@ window.PORTFOLIO_PROJECTS = [
       ['MCU', 'ESP32-S3, C5, C6, P4, STM32U575'],
       ['Giao tiếp', 'COM 115200, JSON Lines'],
       ['Cấu hình board', 'YAML, có kế thừa'],
-      ['Modbus', 'RTU master trên PC, slave trên board']
+      ['Modbus', 'RTU; PC làm master, board làm slave']
     ],
     images: [
-      { src: IMG + 'verifier-connect.webp', cap: 'Kết nối và MQTT' },
-      { src: IMG + 'verifier-dio.webp', cap: 'Digital I/O' },
-      { src: IMG + 'verifier-ai.webp', cap: 'Analog Input' },
-      { src: IMG + 'verifier-rs485.webp', cap: 'RS-485 Modbus' },
-      { src: IMG + 'verifier-suite.webp', cap: 'Test Suite' }
+      { src: IMG + 'verifier-connect.webp', cap: 'Ethernet, Wi-Fi, 4G và MQTT (dữ liệu mô phỏng)' },
+      { src: IMG + 'verifier-dio.webp', cap: 'Digital Input và Output / Relay (dữ liệu mô phỏng)' },
+      { src: IMG + 'verifier-ai.webp', cap: 'Analog Input 4–20 mA, đồ thị theo thời gian (dữ liệu mô phỏng)' },
+      { src: IMG + 'verifier-rs485.webp', cap: 'RS-485 Modbus, test hai chiều (dữ liệu mô phỏng)' },
+      { src: IMG + 'verifier-zigbee.webp', cap: 'Zigbee coordinator trên ESP32-C6 (dữ liệu mô phỏng)' }
     ]
   },
   {
     id: 'cable-test',
     title: 'Cable Harness Tester',
     category: 'software',
-    status: 'Prototype',
+    status: 'Dùng nội bộ',
     tags: ['PC App', 'Test Tool'],
     thumb: IMG + 'ct-map-fail.webp',
     stack: ['Python', 'PyQt6', 'FT232H', 'MCP23017', 'CAN-FD', 'LIN'],
@@ -122,7 +122,7 @@ window.PORTFOLIO_PROJECTS = [
       'Test CAN, CAN-FD, LIN hai chiều với board DUT'
     ],
     card: 'Phần mềm PC kiểm tra bộ dây: quét thông mạch, so với netlist và chỉ ra chân lỗi trên sơ đồ; kiểm tra CAN, CAN-FD, LIN tới board DUT.',
-    overview: 'Bench kiểm tra bộ dây trước khi lắp: PC điều khiển ma trận tối đa 128 chân qua một cổng USB, quét mọi cặp chân để tìm kết nối, so với netlist của harness và báo PASS / FAIL theo từng net. Cùng giao diện kiểm tra đường CAN, CAN-FD và LIN tới board DUT gắn ở đầu dây.',
+    overview: 'Bench kiểm tra bộ dây trước khi lắp: PC điều khiển ma trận tối đa 128 chân qua một cổng USB, kéo LOW lần lượt từng chân có trong file mapping để tìm kết nối, so với netlist của harness và báo PASS / FAIL theo từng net. Cùng giao diện kiểm tra đường CAN, CAN-FD và LIN tới board DUT gắn ở đầu dây.',
     credit: 'Phần mềm PC, firmware DUT ESP32 / Nano, quy trình test.',
     challenges: [
       '<strong>An toàn cho fixture:</strong> chân quét chỉ kéo LOW, mức HIGH là thả về input có pull-up. Khi chập GND, dòng mỗi chân khoảng 33 µA thay vì tới 25 mA nếu drive HIGH.',
@@ -166,7 +166,7 @@ window.PORTFOLIO_PROJECTS = [
     id: 'work-manager',
     title: 'Work Manager',
     category: 'software',
-    status: 'In service',
+    status: 'Dùng nội bộ',
     tags: ['Web App', 'Internal Tool'],
     thumb: IMG + 'wm-bom.webp',
     stack: ['Next.js 15', 'React 19', 'TypeScript', 'SQLite', 'Tailwind'],
@@ -207,61 +207,68 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    id: 'modbus-gw',
-    title: 'Modbus IoT Gateway',
+    id: 'egw32-s3',
+    title: 'ESP32-S3 Dual-Radio Edge Gateway',
     category: 'iot',
     featured: true,
     status: 'Prototype',
-    tags: ['IOT', 'Modbus'],
-    thumb: IMG + 'th-modbus-gw.webp',
+    tags: ['IOT', 'Gateway'],
+    thumb: IMG + 'th-egw32-s3.webp',
     thumbAI: true,
-    card: 'Gateway Modbus RTU sang MQTT cho tủ điện: ESP32-C5 Wi-Fi 6 2.4 / 5 GHz, Ethernet, RS-485, 4 DI, 2 DO, 2 AI 4–20 mA, hộp DIN rail.',
-    overview: 'Gateway đưa thiết bị Modbus RTU trong tủ điện như đồng hồ điện, biến tần, cảm biến lên server MQTT qua Ethernet hoặc Wi-Fi 2.4 / 5 GHz. I/O trên board đọc tín hiệu 4–20 mA, tiếp điểm và đóng cắt ngõ ra tại chỗ.',
+    card: 'Gateway công nghiệp ESP32-S3 + ESP32-C6: Ethernet, Wi-Fi / BLE, Zigbee / Thread, LoRa, 4G; 4 AI 24-bit, 6 DI + 6 DO cách ly, 2 relay, RS-485 cách ly, CAN.',
+    overview: 'Gateway thu thập và điều khiển I/O tại tủ điện nhà máy, tòa nhà: đọc cảm biến 4–20 mA, thiết bị Modbus RTU và node không dây, đẩy dữ liệu lên server qua Ethernet, Wi-Fi hoặc 4G. ESP32-S3 chạy ứng dụng chính, ESP32-C6 xử lý Zigbee / Thread. Ghép với HMI 3.5″ để giám sát và điều khiển tại chỗ.',
     credit: 'Kiến trúc, schematic, layout, bring-up.',
     challenges: [
-      '<strong>Hai phương án RS-485 trên PCB 2 lớp 49 × 83 mm:</strong> một layout lắp được transceiver thường hoặc transceiver cách ly 2.5 kVrms kèm nguồn 5 V cách ly, chọn bằng BOM. RS-485, DI và DO nằm trên miền GND_ISO, khe cách ly cắt đồng cả hai lớp. Khối analog dùng vùng GND riêng.',
-      '<strong>Ethernet và Wi-Fi trên cùng board:</strong> PHY, biến áp và RJ45 đặt thẳng hàng về một cạnh. Anten PCB của ESP32-C5 đặt sát mép board, PCB khoét rãnh 5 × 18 mm phía dưới anten.'
+      '<strong>Năm đường RF trên PCB 2 lớp:</strong> 5 đầu SMA gom về một cạnh board, module LoRa và 4G đặt sát connector, trace anten dài 13–16 mm đi hoàn toàn trên lớp Top, via GND khâu hai bên. Vùng anten của module S3 và C6 bỏ đồng cả hai lớp.',
+      '<strong>Phân vùng và cách ly trên 2 lớp:</strong> tách GND số, AGND và GND_ISO. RS-485, DI và DO nằm trên miền cách ly có nguồn riêng, vùng tiếp điểm relay bỏ đồng cả hai lớp. Khối analog đặt cạnh terminal AI, cách xa khối buck và relay.'
     ],
     firmware: [
-      '<strong>Nền tảng:</strong> ESP-IDF và FreeRTOS cho ESP32-C5.',
+      '<strong>Nền tảng:</strong> ESP-IDF và FreeRTOS.',
       '<strong>Modbus RTU:</strong> tạo và phân tích frame, CRC-16, hỗ trợ FC 01–06 và 10h. Giả lập slave theo profile CSV.',
-      '<strong>Chuyển mạng:</strong> ưu tiên Ethernet, mất link thì kết nối lại Wi-Fi đã lưu trong NVS và đổi default route.',
-      '<strong>Analog:</strong> lấy trung bình 64 mẫu, calib 3 điểm, hiệu chuẩn từng kênh lưu trong NVS.',
-      '<strong>MQTT:</strong> gửi telemetry lên ThingsBoard theo chu kỳ cài đặt, xác thực bằng token.'
+      '<strong>4G:</strong> điều khiển modem bằng lệnh AT qua UART, gồm bật nguồn, đăng ký mạng, mở kết nối dữ liệu và gửi MQTT. Chạy trong task riêng, không chặn phần I/O.',
+      '<strong>LoRa:</strong> giao tiếp module RAK3172 qua UART bằng lệnh AT, gồm cấp nguồn, reset, kiểm tra phiên bản và chuyển tiếp lệnh.',
+      '<strong>Co-processor:</strong> S3 giao tiếp với C6 qua UART, C6 chạy Zigbee coordinator, tạo mạng tự động khi khởi động.',
+      '<strong>Cấu hình:</strong> SoftAP để cấu hình Wi-Fi, hiển thị và node, lưu vào NVS; đồng bộ thời gian qua SNTP.'
     ],
     validation: [
-      'Kiểm tra nguồn: buck 5 V, 3.3 V, boost 12 V cho cảm biến.',
-      'Kiểm tra I/O: 4 DI, 2 DO, 2 AI 4–20 mA.',
-      'Kiểm tra kết nối: RS-485 Modbus RTU, Ethernet, Wi-Fi, USB-C console, MQTT.',
-      'Rút cáp Ethernet, gateway tự chuyển sang Wi-Fi.'
+      'Kiểm tra nguồn: đo trở kháng các rail trước khi cấp điện, cấp qua bench supply giới hạn dòng, lần lượt kiểm tra buck đầu vào, 3.3 V, boost 12 V cho cảm biến, 5 V cách ly và chuyển nguồn tự động VIN / USB-C.',
+      'Nạp firmware S3 qua USB-C, C6 qua cổng USB debug riêng; kiểm tra I2C expander, EEPROM, Ethernet và ADC.',
+      'Kiểm tra kết nối: Ethernet link + DHCP, Wi-Fi, BLE, Zigbee trên C6, LoRa, 4G gồm nhận SIM và đăng ký mạng, MQTT.',
+      'Kiểm tra I/O: 4 kênh AI 4–20 mA, 6 DI, 6 DO, đóng cắt 2 relay và đọc phản hồi tiếp điểm, RS-485 Modbus, CAN, I2C vi sai.',
+      'Kiểm tra HMI: hiển thị trạng thái I/O và kết nối, điều khiển DO / relay bằng cảm ứng, danh sách sự kiện, chỉnh độ sáng.'
     ],
     outcome: [
-      'Rev2.0 lắp hoàn chỉnh trong hộp DIN rail, chạy đủ Modbus RTU, Ethernet, Wi-Fi và I/O, đẩy dữ liệu lên ThingsBoard qua MQTT.',
-      'Cấu hình và kiểm tra board qua IoT HW Verifier, phần mềm PC tự viết, dùng chung với gateway ESP32-P4 và ESP32-S3.'
+      'Prototype Rev1.0 lắp hoàn chỉnh trong hộp DIN rail, chạy đủ toàn bộ chức năng: kết nối có dây, không dây, I/O công nghiệp và HMI.',
+      'Cấu hình Wi-Fi và MQTT qua IoT HW Verifier, phần mềm PC tự viết, dùng chung với gateway ESP32-P4.',
+      'Một PCB cho nhiều cấu hình: 4G, LoRa, RS-485 cách ly hoặc không cách ly, CAN, HMI chọn bằng BOM.'
     ],
     specs: [
-      ['MCU', 'ESP32-C5-WROOM-1, 8 MB flash, 8 MB PSRAM'],
+      ['MCU', 'ESP32-S3-WROOM-1U + ESP32-C6-WROOM-1U'],
       ['Ethernet', '1 cổng 10/100 RJ45'],
-      ['Wireless', 'Wi-Fi 6 2.4 / 5 GHz'],
-      ['Fieldbus', '1 RS-485, tùy chọn cách ly 2.5 kVrms'],
-      ['AI', '2 kênh 4–20 mA, shunt 100 Ω'],
-      ['DI', '4 kênh cách ly quang, 5–24 V'],
-      ['DO', '2 kênh cách ly quang'],
-      ['Bảo vệ', 'TVS và TBU trên RS-485, cầu chì và TVS trên AI'],
-      ['Debug', 'USB-C'],
-      ['Power', '6–36 VDC, nguồn cảm biến 12 V'],
-      ['PCB', '2 lớp, 49 × 83 mm'],
-      ['Phần mềm', 'Altium Designer']
+      ['Wireless', 'Wi-Fi 2.4 GHz, BLE, Zigbee / Thread'],
+      ['LoRa', 'Module RAK3172'],
+      ['4G', 'Quectel EG915N Cat.1, nano SIM, anten GNSS'],
+      ['Anten', '5 SMA: S3, C6, LoRa, LTE, GNSS'],
+      ['AI', '4 kênh 4–20 mA, ADC 24-bit, shunt 100 Ω 0.1%'],
+      ['Giám sát nguồn', '4 kênh ADC: VIN, 5 V, nguồn cảm biến, nguồn 4G'],
+      ['DI', '6 kênh cách ly quang'],
+      ['DO', '6 kênh cách ly quang, giới hạn dòng'],
+      ['Relay', '2 kênh SPDT, có phản hồi tiếp điểm'],
+      ['Fieldbus', '1 RS-485 cách ly hoặc 1 CAN, chung cổng DB9'],
+      ['I2C vi sai', '1 cổng cho cảm biến đặt xa'],
+      ['HMI', 'Màn 3.5″ 480 × 320 cảm ứng qua UART, cổng FFC cho LCD SPI'],
+      ['Power', '7–36 VDC hoặc USB-C, nguồn cảm biến 12 V'],
+      ['PCB', '2 lớp, 172 × 93 mm'],
+      ['Phần mềm', 'Altium Designer, KiCad']
     ],
     images: [
-      { src: IMG + 'ugw2-product.webp', cap: 'Gateway lắp hộp DIN rail' },
-      { src: IMG + 'ugw2-pcba-top.webp', cap: 'PCBA Rev2.0 mặt Top' },
-      { src: IMG + 'ugw2-pcba-bot.webp', cap: 'PCBA Rev2.0 mặt Bottom' },
-      { src: IMG + 'ugw2-iso.webp', cap: '3D render' },
-      { src: IMG + 'ugw2-top.webp', cap: '3D top' },
-      { src: IMG + 'ugw2-bot.webp', cap: '3D bottom' },
-      { src: IMG + 'ugw2-l1.webp', cap: 'Layout 2D L1 Top' },
-      { src: IMG + 'ugw2-l2.webp', cap: 'Layout 2D L2 Bottom' }
+      { src: IMG + 'egw32-s3-run.webp', cap: 'Gateway lắp hộp DIN rail' },
+      { src: IMG + 'egw32-s3-board.webp', cap: 'Board Rev1.0' },
+      { src: IMG + 'egw32-s3-iso.webp', cap: '3D render' },
+      { src: IMG + 'egw32-s3-top.webp', cap: '3D top' },
+      { src: IMG + 'egw32-s3-bot.webp', cap: '3D bottom' },
+      { src: IMG + 'egw32-s3-l1.webp', cap: 'Layout 2D L1 Top' },
+      { src: IMG + 'egw32-s3-l2.webp', cap: 'Layout 2D L2 Bottom' }
     ]
   },
   {
@@ -556,8 +563,8 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: 'nodecam',
     title: 'NodeCam AI Camera',
-    category: 'firmware',
-    status: 'Prototype',
+    category: 'iot',
+    status: 'Dự án cá nhân',
     tags: ['FIRMWARE', 'Computer Vision'],
     thumb: IMG + 'th-nodecam.webp',
     thumbAI: true,
@@ -601,8 +608,8 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: 'gwlite-assistant',
     title: 'GW Lite AI Voice Assistant',
-    category: 'firmware',
-    status: 'Prototype',
+    category: 'iot',
+    status: 'Dự án cá nhân',
     tags: ['FIRMWARE', 'Voice AI'],
     thumb: IMG + 'th-gwlite.webp',
     thumbAI: true,
@@ -855,67 +862,60 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    id: 'egw32-s3',
-    title: 'ESP32-S3 Dual-Radio Edge Gateway',
+    id: 'modbus-gw',
+    title: 'Modbus IoT Gateway',
     category: 'iot',
     status: 'Prototype',
-    tags: ['IOT', 'Gateway'],
-    thumb: IMG + 'th-egw32-s3.webp',
+    tags: ['IOT', 'Modbus'],
+    thumb: IMG + 'th-modbus-gw.webp',
     thumbAI: true,
-    card: 'Gateway công nghiệp ESP32-S3 + ESP32-C6: Ethernet, Wi-Fi / BLE, Zigbee / Thread, LoRa, 4G; 4 AI 24-bit, 6 DI + 6 DO cách ly, 2 relay, RS-485 cách ly, CAN.',
-    overview: 'Gateway thu thập và điều khiển I/O tại tủ điện nhà máy, tòa nhà: đọc cảm biến 4–20 mA, thiết bị Modbus RTU và node không dây, đẩy dữ liệu lên server qua Ethernet, Wi-Fi hoặc 4G. ESP32-S3 chạy ứng dụng chính, ESP32-C6 xử lý Zigbee / Thread. Ghép với HMI 3.5″ để giám sát và điều khiển tại chỗ.',
+    card: 'Gateway Modbus RTU sang MQTT cho tủ điện: ESP32-C5 Wi-Fi 6 2.4 / 5 GHz, Ethernet, RS-485, 4 DI, 2 DO, 2 AI 4–20 mA, hộp DIN rail.',
+    overview: 'Gateway đưa thiết bị Modbus RTU trong tủ điện như đồng hồ điện, biến tần, cảm biến lên server MQTT qua Ethernet hoặc Wi-Fi 2.4 / 5 GHz. I/O trên board đọc tín hiệu 4–20 mA, tiếp điểm và đóng cắt ngõ ra tại chỗ.',
     credit: 'Kiến trúc, schematic, layout, bring-up.',
     challenges: [
-      '<strong>Năm đường RF trên PCB 2 lớp:</strong> 5 đầu SMA gom về một cạnh board, module LoRa và 4G đặt sát connector, trace anten dài 13–16 mm đi hoàn toàn trên lớp Top, via GND khâu hai bên. Vùng anten của module S3 và C6 bỏ đồng cả hai lớp.',
-      '<strong>Phân vùng và cách ly trên 2 lớp:</strong> tách GND số, AGND và GND_ISO. RS-485, DI và DO nằm trên miền cách ly có nguồn riêng, vùng tiếp điểm relay bỏ đồng cả hai lớp. Khối analog đặt cạnh terminal AI, cách xa khối buck và relay.'
+      '<strong>Hai phương án RS-485 trên PCB 2 lớp 49 × 83 mm:</strong> một layout lắp được transceiver thường hoặc transceiver cách ly 2.5 kVrms kèm nguồn 5 V cách ly, chọn bằng BOM. RS-485, DI và DO nằm trên miền GND_ISO, khe cách ly cắt đồng cả hai lớp. Khối analog dùng vùng GND riêng.',
+      '<strong>Ethernet và Wi-Fi trên cùng board:</strong> PHY, biến áp và RJ45 đặt thẳng hàng về một cạnh. Anten PCB của ESP32-C5 đặt sát mép board, PCB khoét rãnh 5 × 18 mm phía dưới anten.'
     ],
     firmware: [
-      '<strong>Nền tảng:</strong> ESP-IDF và FreeRTOS.',
+      '<strong>Nền tảng:</strong> ESP-IDF và FreeRTOS cho ESP32-C5.',
       '<strong>Modbus RTU:</strong> tạo và phân tích frame, CRC-16, hỗ trợ FC 01–06 và 10h. Giả lập slave theo profile CSV.',
-      '<strong>4G:</strong> điều khiển modem bằng lệnh AT qua UART, gồm bật nguồn, đăng ký mạng, mở kết nối dữ liệu và gửi MQTT. Chạy trong task riêng, không chặn phần I/O.',
-      '<strong>LoRa:</strong> giao tiếp module RAK3172 qua UART bằng lệnh AT, gồm cấp nguồn, reset, kiểm tra phiên bản và chuyển tiếp lệnh.',
-      '<strong>Co-processor:</strong> S3 giao tiếp với C6 qua UART, C6 chạy Zigbee coordinator, tạo mạng tự động khi khởi động.',
-      '<strong>Cấu hình:</strong> SoftAP để cấu hình Wi-Fi, hiển thị và node, lưu vào NVS; đồng bộ thời gian qua SNTP.'
+      '<strong>Chuyển mạng:</strong> ưu tiên Ethernet, mất link thì kết nối lại Wi-Fi đã lưu trong NVS và đổi default route.',
+      '<strong>Analog:</strong> lấy trung bình 64 mẫu, calib 3 điểm, hiệu chuẩn từng kênh lưu trong NVS.',
+      '<strong>MQTT:</strong> gửi telemetry lên ThingsBoard theo chu kỳ cài đặt, xác thực bằng token.'
     ],
     validation: [
-      'Kiểm tra nguồn: đo trở kháng các rail trước khi cấp điện, cấp qua bench supply giới hạn dòng, lần lượt kiểm tra buck đầu vào, 3.3 V, boost 12 V cho cảm biến, 5 V cách ly và chuyển nguồn tự động VIN / USB-C.',
-      'Nạp firmware S3 qua USB-C, C6 qua cổng USB debug riêng; kiểm tra I2C expander, EEPROM, Ethernet và ADC.',
-      'Kiểm tra kết nối: Ethernet link + DHCP, Wi-Fi, BLE, Zigbee trên C6, LoRa, 4G gồm nhận SIM và đăng ký mạng, MQTT.',
-      'Kiểm tra I/O: 4 kênh AI 4–20 mA, 6 DI, 6 DO, đóng cắt 2 relay và đọc phản hồi tiếp điểm, RS-485 Modbus, CAN, I2C vi sai.',
-      'Kiểm tra HMI: hiển thị trạng thái I/O và kết nối, điều khiển DO / relay bằng cảm ứng, danh sách sự kiện, chỉnh độ sáng.'
+      'Kiểm tra nguồn: buck 5 V, 3.3 V, boost 12 V cho cảm biến.',
+      'Kiểm tra I/O: 4 DI, 2 DO, 2 AI 4–20 mA.',
+      'Kiểm tra kết nối: RS-485 Modbus RTU, Ethernet, Wi-Fi, USB-C console, MQTT.',
+      'Rút cáp Ethernet, gateway tự chuyển sang Wi-Fi.'
     ],
     outcome: [
-      'Prototype Rev1.0 lắp hoàn chỉnh trong hộp DIN rail, chạy đủ toàn bộ chức năng: kết nối có dây, không dây, I/O công nghiệp và HMI.',
-      'Cấu hình Wi-Fi và MQTT qua IoT HW Verifier, phần mềm PC tự viết, dùng chung với gateway ESP32-P4.',
-      'Một PCB cho nhiều cấu hình: 4G, LoRa, RS-485 cách ly hoặc không cách ly, CAN, HMI chọn bằng BOM.'
+      'Rev2.0 lắp hoàn chỉnh trong hộp DIN rail, chạy đủ Modbus RTU, Ethernet, Wi-Fi và I/O, đẩy dữ liệu lên ThingsBoard qua MQTT.',
+      'Cấu hình và kiểm tra board qua IoT HW Verifier, phần mềm PC tự viết, dùng chung với gateway ESP32-P4 và ESP32-S3.'
     ],
     specs: [
-      ['MCU', 'ESP32-S3-WROOM-1U + ESP32-C6-WROOM-1U'],
+      ['MCU', 'ESP32-C5-WROOM-1, 8 MB flash, 8 MB PSRAM'],
       ['Ethernet', '1 cổng 10/100 RJ45'],
-      ['Wireless', 'Wi-Fi 2.4 GHz, BLE, Zigbee / Thread'],
-      ['LoRa', 'Module RAK3172'],
-      ['4G', 'Quectel EG915N Cat.1, nano SIM, anten GNSS'],
-      ['Anten', '5 SMA: S3, C6, LoRa, LTE, GNSS'],
-      ['AI', '4 kênh 4–20 mA, ADC 24-bit, shunt 100 Ω 0.1%'],
-      ['Giám sát nguồn', '4 kênh ADC: VIN, 5 V, nguồn cảm biến, nguồn 4G'],
-      ['DI', '6 kênh cách ly quang'],
-      ['DO', '6 kênh cách ly quang, giới hạn dòng'],
-      ['Relay', '2 kênh SPDT, có phản hồi tiếp điểm'],
-      ['Fieldbus', '1 RS-485 cách ly hoặc 1 CAN, chung cổng DB9'],
-      ['I2C vi sai', '1 cổng cho cảm biến đặt xa'],
-      ['HMI', 'Màn 3.5″ 480 × 320 cảm ứng qua UART, cổng FFC cho LCD SPI'],
-      ['Power', '7–36 VDC hoặc USB-C, nguồn cảm biến 12 V'],
-      ['PCB', '2 lớp, 172 × 93 mm'],
-      ['Phần mềm', 'Altium Designer, KiCad']
+      ['Wireless', 'Wi-Fi 6 2.4 / 5 GHz'],
+      ['Fieldbus', '1 RS-485, tùy chọn cách ly 2.5 kVrms'],
+      ['AI', '2 kênh 4–20 mA, shunt 100 Ω'],
+      ['DI', '4 kênh cách ly quang, 5–24 V'],
+      ['DO', '2 kênh cách ly quang'],
+      ['Bảo vệ', 'TVS và TBU trên RS-485, cầu chì và TVS trên AI'],
+      ['Debug', 'USB-C'],
+      ['Power', '6–36 VDC, nguồn cảm biến 12 V'],
+      ['PCB', '2 lớp, 49 × 83 mm'],
+      ['Phần mềm', 'Altium Designer']
     ],
     images: [
-      { src: IMG + 'egw32-s3-run.webp', cap: 'Gateway lắp hộp DIN rail' },
-      { src: IMG + 'egw32-s3-board.webp', cap: 'Board Rev1.0' },
-      { src: IMG + 'egw32-s3-iso.webp', cap: '3D render' },
-      { src: IMG + 'egw32-s3-top.webp', cap: '3D top' },
-      { src: IMG + 'egw32-s3-bot.webp', cap: '3D bottom' },
-      { src: IMG + 'egw32-s3-l1.webp', cap: 'Layout 2D L1 Top' },
-      { src: IMG + 'egw32-s3-l2.webp', cap: 'Layout 2D L2 Bottom' }
+      { src: IMG + 'ugw2-product.webp', cap: 'Gateway lắp hộp DIN rail' },
+      { src: IMG + 'ugw2-pcba-top.webp', cap: 'PCBA Rev2.0 mặt Top' },
+      { src: IMG + 'ugw2-pcba-bot.webp', cap: 'PCBA Rev2.0 mặt Bottom' },
+      { src: IMG + 'ugw2-iso.webp', cap: '3D render' },
+      { src: IMG + 'ugw2-top.webp', cap: '3D top' },
+      { src: IMG + 'ugw2-bot.webp', cap: '3D bottom' },
+      { src: IMG + 'ugw2-l1.webp', cap: 'Layout 2D L1 Top' },
+      { src: IMG + 'ugw2-l2.webp', cap: 'Layout 2D L2 Bottom' }
     ]
   },
   {
@@ -1311,7 +1311,6 @@ window.PORTFOLIO_PROJECTS = [
 
 window.PORTFOLIO_CATEGORIES = [
   { id: 'all', label: 'Tất cả' },
-  { id: 'firmware', label: 'Firmware' },
   { id: 'software', label: 'Software' },
   { id: 'som', label: 'SoM' },
   { id: 'fpga', label: 'FPGA' },
