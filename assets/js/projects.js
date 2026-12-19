@@ -120,10 +120,10 @@ window.PORTFOLIO_PROJECTS = [
       '<strong>Ethernet và Wi-Fi trên cùng board:</strong> PHY, biến áp và RJ45 đặt thẳng hàng về một cạnh. Anten PCB của ESP32-C5 đặt sát mép board, PCB khoét rãnh 5 × 18 mm phía dưới anten.'
     ],
     firmware: [
-      '<strong>Nền tảng:</strong> viết bằng C trên ESP-IDF và FreeRTOS cho ESP32-C5. GPIO, ADC, RS-485, Ethernet, Wi-Fi, MQTT tách thành từng service, trao đổi qua queue và mutex.',
-      '<strong>Modbus RTU:</strong> tự viết phần tạo và phân tích frame, CRC-16, hỗ trợ FC 01–06 và 10h.',
+      '<strong>Nền tảng:</strong> ESP-IDF và FreeRTOS cho ESP32-C5.',
+      '<strong>Modbus RTU:</strong> tạo và phân tích frame, CRC-16, hỗ trợ FC 01–06 và 10h. Giả lập slave theo profile CSV.',
       '<strong>Chuyển mạng:</strong> ưu tiên Ethernet, mất link thì kết nối lại Wi-Fi đã lưu trong NVS và đổi default route.',
-      '<strong>Analog:</strong> lấy trung bình 64 mẫu, hiệu chuẩn từng kênh lưu trong NVS; đo dòng AC bằng kẹp CT với cửa sổ 100 ms.',
+      '<strong>Analog:</strong> lấy trung bình 64 mẫu, calib 3 điểm, hiệu chuẩn từng kênh lưu trong NVS.',
       '<strong>MQTT:</strong> gửi telemetry lên ThingsBoard theo chu kỳ cài đặt, xác thực bằng token.'
     ],
     validation: [
@@ -767,11 +767,12 @@ window.PORTFOLIO_PROJECTS = [
       '<strong>Phân vùng và cách ly trên 2 lớp:</strong> tách GND số, AGND và GND_ISO. RS-485, DI và DO nằm trên miền cách ly có nguồn riêng, vùng tiếp điểm relay bỏ đồng cả hai lớp. Khối analog đặt cạnh terminal AI, cách xa khối buck và relay.'
     ],
     firmware: [
-      '<strong>Nền tảng:</strong> viết bằng C trên ESP-IDF và FreeRTOS. Mỗi khối ADC, Ethernet, Wi-Fi, 4G, RS-485, HMI là một service riêng, dùng mutex cho tài nguyên chung.',
-      '<strong>Modbus RTU:</strong> tự viết phần tạo và phân tích frame, CRC-16, hỗ trợ FC 01–06 và 10h.',
+      '<strong>Nền tảng:</strong> ESP-IDF và FreeRTOS.',
+      '<strong>Modbus RTU:</strong> tạo và phân tích frame, CRC-16, hỗ trợ FC 01–06 và 10h. Giả lập slave theo profile CSV.',
       '<strong>4G:</strong> điều khiển modem bằng lệnh AT qua UART, gồm bật nguồn, đăng ký mạng, mở kết nối dữ liệu và gửi MQTT. Chạy trong task riêng, không chặn phần I/O.',
-      '<strong>Hai MCU:</strong> S3 giao tiếp với C6 qua UART, C6 chạy Zigbee coordinator, tạo mạng tự động khi khởi động.',
-      '<strong>Cấu hình:</strong> trang web nội bộ để cài Wi-Fi và hiển thị, lưu vào NVS; đồng bộ thời gian qua SNTP.'
+      '<strong>LoRa:</strong> giao tiếp module RAK3172 qua UART bằng lệnh AT, gồm cấp nguồn, reset, kiểm tra phiên bản và chuyển tiếp lệnh.',
+      '<strong>Co-processor:</strong> S3 giao tiếp với C6 qua UART, C6 chạy Zigbee coordinator, tạo mạng tự động khi khởi động.',
+      '<strong>Cấu hình:</strong> SoftAP để cấu hình Wi-Fi, hiển thị và node, lưu vào NVS; đồng bộ thời gian qua SNTP.'
     ],
     validation: [
       'Kiểm tra nguồn: đo trở kháng các rail trước khi cấp điện, cấp qua bench supply giới hạn dòng, lần lượt kiểm tra buck đầu vào, 3.3 V, boost 12 V cho cảm biến, 5 V cách ly và chuyển nguồn tự động VIN / USB-C.',
@@ -879,10 +880,11 @@ window.PORTFOLIO_PROJECTS = [
       '<strong>I/O ra dây dài:</strong> mỗi kênh AI có cầu chì và TVS, DI cách ly quang, RS-485 có TVS và bộ ngắt dòng TBU. Linh kiện bảo vệ đặt ngay sau terminal.'
     ],
     firmware: [
-      '<strong>Nền tảng:</strong> viết bằng C trên ESP-IDF và FreeRTOS cho ESP32-S3, Rev2.0.',
+      '<strong>Nền tảng:</strong> ESP-IDF và FreeRTOS cho ESP32-S3.',
       '<strong>Kết nối:</strong> Ethernet qua SPI, Wi-Fi station, gửi dữ liệu lên MQTT. Cài đặt lần đầu qua SoftAP với trang web tự mở.',
-      '<strong>Cảm biến:</strong> đọc nhiệt độ, độ ẩm và CO2 qua I2C theo chu kỳ chỉnh được, đọc kênh AI có hiệu chuẩn lưu trong NVS.',
-      '<strong>RS-485:</strong> Modbus RTU slave, baud và địa chỉ cấu hình được.'
+      '<strong>Cảm biến:</strong> đọc nhiệt độ, độ ẩm và CO2 qua I2C theo chu kỳ chỉnh được, đếm xung, đọc kênh AI có hiệu chuẩn lưu trong NVS.',
+      '<strong>RS-485:</strong> Modbus RTU slave, baud và địa chỉ cấu hình được.',
+      '<strong>Hiển thị:</strong> cấu hình LED 7 đoạn 4 số hoặc 3 số, chọn cảm biến hiển thị.'
     ],
     validation: [
       'Kiểm tra nguồn: buck 5 V, 3.3 V, boost 12 V cho cảm biến, tự chuyển VIN / USB.',
