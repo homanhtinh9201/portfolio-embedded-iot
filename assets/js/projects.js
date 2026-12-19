@@ -58,11 +58,16 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: 'hw-verifier',
     title: 'IoT HW Verifier',
-    category: 'firmware',
-    featured: true,
+    category: 'software',
     status: 'In service',
-    tags: ['FIRMWARE', 'Test Tool'],
+    tags: ['PC App', 'Firmware', 'Test Tool'],
     thumb: IMG + 'th-verifier.webp',
+    stack: ['Python', 'PyQt6', 'C', 'ESP-IDF', 'STM32 HAL'],
+    points: [
+      'Một phần mềm cho nhiều board, khai báo bằng YAML',
+      'Test GPIO, ADC, RS-485, Ethernet, Wi-Fi, BLE, Zigbee, 4G',
+      'Firmware verify trên ESP32-S3, C5, C6, P4 và STM32U5'
+    ],
     card: 'Bộ công cụ kiểm tra phần cứng IoT: phần mềm PC viết bằng Python / PyQt6 và firmware verify viết bằng C trên board, test GPIO, ADC, RS-485, Ethernet, Wi-Fi, BLE, Zigbee, LoRa, 4G.',
     overview: 'Công cụ kiểm tra phần cứng ngay trên board sản phẩm, không cần jig riêng: PC gửi lệnh qua cổng COM, firmware verify trên board thực hiện và trả kết quả. Dùng khi bring-up board mới và kiểm tra board sau lắp ráp, cho các gateway ESP32-P4, ESP32-S3, Modbus ESP32-C5, gateway STM32U5 và các node cảm biến.',
     credit: 'Phần mềm PC, giao thức, firmware verify trên từng board.',
@@ -101,6 +106,104 @@ window.PORTFOLIO_PROJECTS = [
       { src: IMG + 'verifier-ai.webp', cap: 'Analog Input' },
       { src: IMG + 'verifier-rs485.webp', cap: 'RS-485 Modbus' },
       { src: IMG + 'verifier-suite.webp', cap: 'Test Suite' }
+    ]
+  },
+  {
+    id: 'cable-test',
+    title: 'Cable Harness Tester',
+    category: 'software',
+    status: 'Prototype',
+    tags: ['PC App', 'Test Tool'],
+    thumb: IMG + 'ct-map-fail.webp',
+    stack: ['Python', 'PyQt6', 'FT232H', 'MCP23017', 'CAN-FD', 'LIN'],
+    points: [
+      'Quét thông mạch tối đa 128 chân qua FT232H + 8× MCP23017',
+      'Chỉ ra sai vị trí, chập net, kết nối thừa trên sơ đồ harness',
+      'Test CAN, CAN-FD, LIN hai chiều với board DUT'
+    ],
+    card: 'Phần mềm PC kiểm tra bộ dây: quét thông mạch, so với netlist và chỉ ra chân lỗi trên sơ đồ; kiểm tra CAN, CAN-FD, LIN tới board DUT.',
+    overview: 'Bench kiểm tra bộ dây trước khi lắp: PC điều khiển ma trận tối đa 128 chân qua một cổng USB, quét mọi cặp chân để tìm kết nối, so với netlist của harness và báo PASS / FAIL theo từng net. Cùng giao diện kiểm tra đường CAN, CAN-FD và LIN tới board DUT gắn ở đầu dây.',
+    credit: 'Phần mềm PC, firmware DUT ESP32 / Nano, quy trình test.',
+    challenges: [
+      '<strong>An toàn cho fixture:</strong> chân quét chỉ kéo LOW, mức HIGH là thả về input có pull-up. Khi chập GND, dòng mỗi chân khoảng 33 µA thay vì tới 25 mA nếu drive HIGH.',
+      '<strong>Chặn kết quả sai:</strong> trước khi quét đọc trạng thái nghỉ, quá 75% chân ở mức LOW thì dừng vì bench đang chập hoặc cáp sai. Run Auto chỉ chạy với phần cứng thật, không chạy ở chế độ mô phỏng.',
+      '<strong>Self Test khi tháo cáp:</strong> 4 bước gồm dò I2C, kiểm tra pull-up lúc nghỉ, ghi LOW rồi đọc lại, quét cách ly phải ra 0 kết nối.'
+    ],
+    firmwareTitle: 'Tính năng',
+    firmware: [
+      '<strong>Quét thông mạch:</strong> lần lượt kéo LOW từng chân, các chân còn lại là input pull-up; các cặp nối được gom thành net bằng Union-Find. Generate Auto sinh file mapping từ một bộ dây mẫu, Run Auto quét đúng các chân trong file và so với netlist.',
+      '<strong>Dữ liệu harness:</strong> thư viện chân ECU (connector, chân, màu dây, tên net) → IO mapping với fixture → file CSV harness; có DRC cho mapping và hoàn tác.',
+      '<strong>Harness Map:</strong> sơ đồ connector và dây, net lỗi tô đỏ, danh sách lỗi và log theo thời gian thực.',
+      '<strong>CAN / CAN-FD:</strong> MCP2518FD qua SPI của FT232H hoặc CANable. Run Auto gửi và nhận hai chiều với DUT, chỉ PASS khi đủ 100% frame đúng.',
+      '<strong>LIN:</strong> bench làm slave tự trả lời, DUT ESP32 làm master qua TLE7259, 19200 baud, kiểm tra cả hai chiều.'
+    ],
+    validationTitle: 'Kiểm thử phần mềm',
+    validation: [
+      'Unittest cho logic quét, mapping, CAN, LIN và giao diện Qt chạy headless.',
+      'Script audit logic phần cứng chạy lại sau mỗi thay đổi về quét hoặc self-test; git hook chạy test trước khi commit.'
+    ],
+    specs: [
+      ['PC', 'Python, PyQt6, PyQt6-WebEngine'],
+      ['Phần cứng', 'FT232H USB → I2C / SPI / UART, 8× MCP23017'],
+      ['Số chân', 'Tối đa 128'],
+      ['Bus', 'CAN, CAN-FD (MCP2518FD, CANable), LIN (TLE7259)'],
+      ['DUT', 'ESP32 (ESP-IDF) hoặc Arduino Nano + MCP2515'],
+      ['Dữ liệu', 'CSV harness, thư viện chân ECU, project JSON']
+    ],
+    images: [
+      { src: IMG + 'ct-map-fail.webp', cap: 'Harness Map, net lỗi' },
+      { src: IMG + 'ct-map-pass.webp', cap: 'Harness Map, PASS' },
+      { src: IMG + 'ct-map-log.webp', cap: 'Log và danh sách lỗi' },
+      { src: IMG + 'ct-csv.webp', cap: 'File mapping harness' },
+      { src: IMG + 'ct-io-mapping.webp', cap: 'IO mapping với fixture' },
+      { src: IMG + 'ct-pin-lib.webp', cap: 'Thư viện chân ECU' },
+      { src: IMG + 'ct-manual.webp', cap: 'Test thủ công MCP23017' },
+      { src: IMG + 'ct-canfd.webp', cap: 'CAN-FD' },
+      { src: IMG + 'ct-lin.webp', cap: 'LIN' }
+    ]
+  },
+  {
+    id: 'work-manager',
+    title: 'Work Manager',
+    category: 'software',
+    status: 'In service',
+    tags: ['Web App', 'Internal Tool'],
+    thumb: IMG + 'wm-bom.webp',
+    stack: ['Next.js 15', 'React 19', 'TypeScript', 'SQLite', 'Tailwind'],
+    points: [
+      'Import BOM từ KiCad, gắn BOM vào dự án',
+      'Cần mua = cần SX − tồn − hàng đang về',
+      'Đơn mua: tạo từ kho, chốt, nhận hàng, xuất PDF'
+    ],
+    card: 'Web nội bộ quản lý BOM, tồn kho, đơn mua và thiết kế harness cho các dự án phần cứng; tính linh kiện cần mua theo số bộ sản xuất.',
+    overview: 'Công cụ chạy local cho nhóm phần cứng: gom BOM của các board, theo dõi tồn kho, tính số linh kiện cần mua theo số bộ dự kiến sản xuất và quản lý đơn mua đến khi nhận hàng. Phần harness quản lý thư viện connector, mapping dây, cut list và sinh BOM cho bộ dây.',
+    credit: 'Thiết kế dữ liệu, giao diện, API, công cụ import và đồng bộ.',
+    challenges: [
+      '<strong>Dùng trên nhiều máy, không cần server:</strong> SQLite làm dữ liệu local, xuất ra JSON và ảnh dạng file để đồng bộ qua Git; máy mới pull rồi import là đủ dữ liệu. SQLite chạy WAL nên export được khi app đang mở.',
+      '<strong>Không đặt trùng:</strong> tạo đơn xong thì xóa số lượng đặt trên kho; hàng của đơn đã chốt và đang về được trừ khỏi số cần mua.',
+      '<strong>Số lượng harness:</strong> BOM harness tính theo một bộ dây, không nhân thêm số bộ của dự án để tránh đếm hai lần.'
+    ],
+    firmwareTitle: 'Tính năng',
+    firmware: [
+      '<strong>BOM:</strong> import CSV xuất từ KiCad, chuẩn hóa giá trị, bộ lọc ẩn dòng không lắp; một BOM gắn được cho nhiều dự án. Ba loại BOM: trên board, đóng hộp, harness.',
+      '<strong>Dự án và nhu cầu:</strong> mỗi dự án có số bộ sản xuất và trạng thái, chỉ dự án đang làm hoặc đang sản xuất được cộng vào nhu cầu. Xác nhận sản xuất xong thì trừ kho theo BOM.',
+      '<strong>Kho và mua hàng:</strong> đơn mua tạo từ kho theo dự án, chốt rồi nhận hàng từng phần, tồn kho cộng tự động; xuất PDF có ảnh linh kiện.',
+      '<strong>Harness:</strong> thư viện connector với alias, P/N, số chân, ảnh; mapping dây, sơ đồ, cut list, sinh BOM bộ dây và xuất CSV.'
+    ],
+    specs: [
+      ['Frontend', 'Next.js 15 App Router, React 19, Tailwind CSS 4'],
+      ['Backend', 'API route Next.js, TypeScript'],
+      ['Dữ liệu', 'SQLite (node:sqlite, Node 22), WAL'],
+      ['Đồng bộ', 'Export JSON + ảnh, Git'],
+      ['Nhập', 'KiCad BOM CSV, sheet harness'],
+      ['Xuất', 'PDF đơn mua, CSV harness']
+    ],
+    images: [
+      { src: IMG + 'wm-dashboard.webp', cap: 'Tổng quan' },
+      { src: IMG + 'wm-bom.webp', cap: 'BOM' },
+      { src: IMG + 'wm-kho.webp', cap: 'Kho và nhu cầu theo dự án' },
+      { src: IMG + 'wm-purchase.webp', cap: 'Đơn mua' },
+      { src: IMG + 'wm-cnt.webp', cap: 'Thư viện connector' }
     ]
   },
   {
@@ -925,14 +1028,14 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: 'ble-node',
-    title: 'Wi-Fi / BLE Sensor Node',
+    title: 'Wi-Fi / BLE / Zigbee Sensor Node',
     category: 'iot',
     status: 'Prototype',
-    tags: ['IOT', 'BLE'],
+    tags: ['IOT', 'BLE', 'ZIGBEE'],
     thumb: IMG + 'th-ble-node.webp',
     thumbAI: true,
-    card: 'Dòng node Wi-Fi + BLE nhỏ gọn, nguồn 5–30 VDC hoặc pin 2000 mAh; nhiều biến thể cảm biến trên cùng nền board. 4 revision.',
-    overview: 'Node cho điểm đo cần lắp nhanh, không đi dây mạng: gửi dữ liệu qua Wi-Fi, BLE cho kết nối gần, pin cho nơi không có nguồn ổn định. Board hình chữ thập khớp vỏ có tai bắt vít.',
+    card: 'Dòng node Wi-Fi + BLE + Zigbee nhỏ gọn, nguồn 5–30 VDC hoặc pin 2000 mAh; nhiều biến thể cảm biến trên cùng nền board. Gen1 → Rev2.0.',
+    overview: 'Node cho điểm đo cần lắp nhanh, không đi dây mạng: gửi dữ liệu qua Wi-Fi hoặc Zigbee, BLE cho kết nối gần, pin cho nơi không có nguồn ổn định. Board hình chữ thập khớp vỏ có tai bắt vít.',
     credit: 'Schematic, layout các revision và biến thể, bring-up.',
     firmware: [
       '<strong>Nền tảng:</strong> viết bằng C trên ESP-IDF và FreeRTOS cho bản ESP32-C6.',
@@ -941,19 +1044,27 @@ window.PORTFOLIO_PROJECTS = [
       '<strong>Dữ liệu:</strong> Modbus RTU qua RS-485 và MQTT qua Wi-Fi.'
     ],
     validation: [
-      'Bring-up qua 4 revision (Gen1 → Rev1.3); lắp thử nhiều node trên bảng để kiểm tra kết nối và đo.'
+      'Bring-up qua các revision Gen1 → Rev1.3 → Rev2.0; lắp thử nhiều node trên bảng để kiểm tra kết nối và đo.'
     ],
     specs: [
       ['MCU', 'ESP32-S3 hoặc ESP32-C6 (Gen1: C3 / S2)'],
-      ['Radio', 'Wi-Fi 802.11 b/g/n + BLE 5'],
+      ['Radio', 'Wi-Fi + BLE 5; ESP32-C6 thêm Wi-Fi 6 và Zigbee 802.15.4'],
       ['Power', '5–30 VDC + pin 2000 mAh'],
-      ['I/O', '4 AI, 2 DI, 2 DO, 2 relay, RS-485'],
+      ['I/O Rev2.0', '2 AI, 2 DI cách ly, 2 DO, 4 relay, RS-485, I2C, cổng màn hình'],
+      ['PCB Rev2.0', '2 lớp, 92.1 × 58.2 mm'],
       ['Variants', '4–20 mA, 4–20 mA cách ly, PT100, RS-485, I2C, nhiệt ẩm, siêu âm']
     ],
     images: [
-      { src: IMG + 'ble-product.webp', cap: 'Cảm biến nhiệt ẩm trong vỏ' },
+      { src: IMG + 'bsen-devices.webp', cap: 'Các biến thể: nhiệt ẩm, Zigbee, CO2' },
       { src: IMG + 'ble-install.webp', cap: 'Các node lắp thử trên bảng' },
-      { src: IMG + 'ble-layout.webp', cap: 'Layout' }
+      { src: IMG + 'bsen-case.webp', cap: '3D render hộp' },
+      { src: IMG + 'bsen-enclosure.webp', cap: '3D render hộp tách chi tiết' },
+      { src: IMG + 'bsen-pcba.webp', cap: 'PCBA Rev2.0' },
+      { src: IMG + 'bsen-iso.webp', cap: '3D render Rev2.0' },
+      { src: IMG + 'bsen-top.webp', cap: '3D top' },
+      { src: IMG + 'bsen-bot.webp', cap: '3D bottom' },
+      { src: IMG + 'bsen-l1.webp', cap: 'Layout 2D L1 Top' },
+      { src: IMG + 'bsen-l2.webp', cap: 'Layout 2D L2 Bottom' }
     ]
   },
   {
@@ -1201,6 +1312,7 @@ window.PORTFOLIO_PROJECTS = [
 window.PORTFOLIO_CATEGORIES = [
   { id: 'all', label: 'Tất cả' },
   { id: 'firmware', label: 'Firmware' },
+  { id: 'software', label: 'Software' },
   { id: 'som', label: 'SoM' },
   { id: 'fpga', label: 'FPGA' },
   { id: 'iot', label: 'IoT' },

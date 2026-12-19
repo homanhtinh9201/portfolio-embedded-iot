@@ -163,6 +163,10 @@
           ['Kết quả', project.outcome ? (Array.isArray(project.outcome) ? `<ul>${listHtml(project.outcome)}</ul>` : `<p>${project.outcome}</p>`) + dataTables(project.outcomeTables) : '']
         ].filter((p) => p[1])
       : [['Tổng quan', `<p>${project.summary || project.card || ''}</p>${specsTable}`]];
+    if (project.category === 'software') {
+      const fi = parts.findIndex((x) => x[0] === (project.firmwareTitle || 'Firmware'));
+      if (fi > 1) parts.splice(1, 0, parts.splice(fi, 1)[0]);
+    }
     const body = parts.map((p, i) => section(parts.length > 1 ? `${i + 1} · ${p[0]}` : p[0], p[1])).join('');
 
     const gallery = (project.images || [])
@@ -243,7 +247,7 @@
   const featuredRoot = document.querySelector('[data-featured-list]');
   if (featuredRoot) {
     featuredRoot.innerHTML = projects
-      .filter((p) => p.featured)
+      .filter((p) => p.featured && p.category !== 'software')
       .map(
         (p) => `
       <button type="button" class="case-card" data-open="${p.id}">
@@ -252,6 +256,28 @@
           <div class="case-tags">${statusTag(p.status)}${tagList(p.tags)}</div>
           <h3>${p.title}</h3>
           <p>${p.card || p.summary || ''}</p>
+          <span class="case-link">Xem chi tiết →</span>
+        </div>
+      </button>`
+      )
+      .join('');
+  }
+
+  /* Software, Tool */
+  const softRoot = document.querySelector('[data-software-list]');
+  if (softRoot) {
+    softRoot.innerHTML = projects
+      .filter((p) => p.category === 'software')
+      .map(
+        (p) => `
+      <button type="button" class="soft-card" data-open="${p.id}">
+        <div class="soft-media">${thumbHtml(p)}</div>
+        <div class="soft-body">
+          <div class="case-tags">${statusTag(p.status)}${tagList(p.tags)}</div>
+          <h3>${p.title}</h3>
+          <p>${p.card || ''}</p>
+          ${p.points ? `<ul class="soft-points">${listHtml(p.points)}</ul>` : ''}
+          ${p.stack ? `<p class="soft-stack">${p.stack.join(' · ')}</p>` : ''}
           <span class="case-link">Xem chi tiết →</span>
         </div>
       </button>`
@@ -311,7 +337,7 @@
   const filterBar = document.querySelector('[data-filter-bar]');
   const list = document.querySelector('[data-project-grid]');
   let activeFilter = 'all';
-  const archive = projects.filter((p) => !p.featured);
+  const archive = projects.filter((p) => !p.featured && p.category !== 'software');
 
   const renderArchive = () => {
     if (!list) return;

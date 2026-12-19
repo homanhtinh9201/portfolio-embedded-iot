@@ -1182,3 +1182,25 @@ body.drawer-open {
 .capability-rail .cap-list li { background: none; border: 0; padding: 0 0 0 0.85rem; border-radius: 0; position: relative;
   font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
 .capability-rail .cap-list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.35rem; height: 0.35rem; background: var(--accent); border-radius: 1px; }
+
+/* ---- v5.9 Software, Tool ---- */
+.software { padding-top: 1rem; }
+.soft-list { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.soft-card { display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left; color: inherit; cursor: pointer;
+  background: var(--bg-ink); border: 1px solid var(--bg-ink); border-radius: var(--radius); overflow: hidden;
+  transition: box-shadow 0.25s var(--ease), transform 0.25s var(--ease); }
+.soft-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.soft-media { aspect-ratio: 16 / 9; overflow: hidden; background: #0b0d10; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.soft-media img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; transition: transform 0.4s var(--ease); }
+.soft-card:hover .soft-media img { transform: scale(1.03); }
+.soft-body { display: flex; flex-direction: column; gap: 0.55rem; padding: 1.05rem 1.15rem 1.2rem; flex: 1; color: #e9edf1; }
+.soft-body .tag { color: #aab4bf; border-color: rgba(255,255,255,0.2); }
+.soft-body .tag-status { background: rgba(94, 200, 190, 0.14); color: #7fd8cf; border-color: transparent; }
+.soft-body .tag-status.is-proto { background: rgba(214, 150, 90, 0.16); color: #e3ad78; }
+.soft-body h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 550; letter-spacing: -0.02em; color: #fff; }
+.soft-body > p { font-size: 0.88rem; color: #b6c0ca; line-height: 1.5; }
+.soft-points { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.3rem; align-content: start; }
+.soft-points li { position: relative; padding-left: 0.9rem; font-size: 0.84rem; color: #d3dae1; line-height: 1.45; }
+.soft-points li::before { content: ""; position: absolute; left: 0; top: 0.58em; width: 0.35rem; height: 0.35rem; background: #5ec8be; border-radius: 1px; }
+.soft-stack { font-family: var(--mono); font-size: 0.7rem !important; color: #8fa0b0 !important; letter-spacing: 0.02em; margin-top: auto; padding-top: 0.3rem; }
+.soft-card .case-link { font-family: var(--mono); font-size: 0.75rem; color: #7fd8cf; }
