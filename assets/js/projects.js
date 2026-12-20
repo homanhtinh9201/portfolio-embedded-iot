@@ -18,7 +18,7 @@ window.PORTFOLIO_PROJECTS = [
     thumbAI: true,
     card: 'Gateway HMI công nghiệp / SmartHome màn 7″ cảm ứng: ESP32-P4 + C6, camera, Ethernet, Wi-Fi 6 / BLE, AI 24-bit, DI cách ly, relay, RS-485 hoặc CAN.',
     overview: 'Gateway SmartHome màn cảm ứng 7″ dùng ESP32-P4 + ESP32-C6, tích hợp 6 AI 24-bit, 4 DI cách ly, 2 relay. Firmware SmartHome bằng ESPHome + LVGL: giao diện 1024 × 600 qua MIPI-DSI, Wi-Fi / BLE qua ESP32-C6 (ESP-Hosted SDIO), tích hợp Home Assistant.',
-    credit: 'Kiến trúc, schematic, layout, bring-up.',
+    credit: 'Kiến trúc, schematic, layout, bring-up, firmware SmartHome.',
     challenges: [
       'Quản lý rail nguồn và trình tự bật / tắt panel MIPI: panel cần 4 rail bias bật đúng thứ tự với logic giao tiếp 1.8 V, trong khi MCU chạy logic 3.3 V. Dùng IC bias có sequencer tích hợp kết hợp load switch phía đầu vào để cô lập và reset khi fault latch; reset panel đi qua mạch dịch mức open-drain.',
       'Toàn vẹn tín hiệu tốc độ cao: MIPI-DSI / MIPI-CSI 2 lane và Ethernet RMII 50 MHz đi dây ngắn, giữ return path chặt trên mặt phẳng GND liên tục bên dưới.',
@@ -218,7 +218,7 @@ window.PORTFOLIO_PROJECTS = [
     thumbAI: true,
     card: 'Gateway công nghiệp ESP32-S3 + ESP32-C6: Ethernet, Wi-Fi / BLE, Zigbee / Thread, LoRa, 4G; 4 AI 24-bit, 6 DI + 6 DO cách ly, 2 relay, RS-485 cách ly, CAN.',
     overview: 'Gateway thu thập và điều khiển I/O tại tủ điện nhà máy, tòa nhà: đọc cảm biến 4–20 mA, thiết bị Modbus RTU và node không dây, đẩy dữ liệu lên server qua Ethernet, Wi-Fi hoặc 4G. ESP32-S3 chạy ứng dụng chính, ESP32-C6 xử lý Zigbee / Thread. Ghép với HMI 3.5″ để giám sát và điều khiển tại chỗ.',
-    credit: 'Kiến trúc, schematic, layout, bring-up.',
+    credit: 'Kiến trúc, schematic, layout, bring-up, firmware.',
     challenges: [
       '<strong>Năm đường RF trên PCB 2 lớp:</strong> 5 đầu SMA gom về một cạnh board, module LoRa và 4G đặt sát connector, trace anten dài 13–16 mm đi hoàn toàn trên lớp Top, via GND khâu hai bên. Vùng anten của module S3 và C6 bỏ đồng cả hai lớp.',
       '<strong>Phân vùng và cách ly trên 2 lớp:</strong> tách GND số, AGND và GND_ISO. RS-485, DI và DO nằm trên miền cách ly có nguồn riêng, vùng tiếp điểm relay bỏ đồng cả hai lớp. Khối analog đặt cạnh terminal AI, cách xa khối buck và relay.'
@@ -370,9 +370,9 @@ window.PORTFOLIO_PROJECTS = [
       { src: IMG + 'bcm-main.webp', cap: '3D render — card main tích hợp giả lập tải, relay và Ethernet' },
       { src: IMG + 'bcm-gen1.webp', cap: '3D render — card main + khối giả lập tải' },
       { src: IMG + 'bcm-layout.webp', cap: 'Layout — card relay ma trận' },
-      { src: IMG + 'bcm-card-wired.webp', cap: 'Card đi dây chạy thử' },
+      { src: IMG + 'bcm-card-wired.webp', cap: 'Card main chạy thử với phần mềm điều khiển trên PC' },
       { src: IMG + 'bcm-scope.webp', cap: 'Rack và oscilloscope khi debug' },
-      { src: IMG + 'bcm-bench-ai.webp', cap: 'Ảnh minh họa — loadbox nối BCM thật trên bench test' }
+      { src: IMG + 'bcm-bench-ai.webp', cap: 'Loadbox nối BCM trên bench test' }
     ]
   },
   {
@@ -1306,6 +1306,130 @@ window.PORTFOLIO_PROJECTS = [
       { src: IMG + 'mhu-enclosure.webp', cap: 'Board lắp trong hộp' },
       { src: IMG + 'mhu-units.webp', cap: 'Lô hộp trước khi bàn giao' },
       { src: IMG + 'mhu-layout.webp', cap: 'Layout' }
+    ]
+  },
+  {
+    id: 'xgw',
+    title: 'XGW Loadbox',
+    category: 'automotive',
+    status: 'In service',
+    tags: ['ECU VALIDATION', 'Test System'],
+    thumb: IMG + 'th-xgw.webp',
+    thumbAI: true,
+    card: 'Loadbox test Gateway ECU: 6 kênh CAN / CAN-FD, 2 LIN, FlexRay, giả lập cảm biến chiều cao; mọi tín hiệu ra jack 4 mm, BNC, DB9 để đo và cấp tín hiệu. 9 bộ.',
+    overview: 'Gateway ECU nối nhiều mạng trên xe; test cần truy cập từng bus và từng chân nguồn / cảm biến. Loadbox đưa toàn bộ ra mặt panel, chia vùng theo chức năng, jack màu theo loại tín hiệu.',
+    credit: 'Schematic, layout, harness, theo yêu cầu kỹ thuật của khách hàng.',
+    challenges: [
+      'Giữ chất lượng bus khi đưa ra panel: kết cuối tách đôi cho CAN (2 × 60.4 Ω + 4.7 nF) và FlexRay (2 × 47 Ω), dây bus xoắn đôi từ connector tới jack.',
+      'Bố trí theo chức năng và an toàn nguồn: 3 vùng (tải mô phỏng + connector DUT, khối thao tác, connector nguồn / tải thật); lớp dưới GND liền nối mass vỏ; nguồn 12 V chống ngược cực và ngắn mạch.'
+    ],
+    outcome: '9 bộ loadbox kèm cáp chính và cáp giao tiếp, đã bàn giao.',
+    specs: [
+      ['DUT', 'Gateway ECU'],
+      ['Bus', '6× CAN / CAN-FD, 2× LIN, FlexRay'],
+      ['Giả lập', 'Cảm biến chiều cao trước / sau, ACC / IGN, ngõ vào số'],
+      ['Access', 'Jack 4 mm, BNC 50 Ω, DB9, DB25'],
+      ['Power', '12 V, tối đa 2 A, chống ngược cực / ngắn mạch']
+    ],
+    images: [
+      { src: IMG + 'arc-xgw.webp', cap: 'Mặt panel' },
+      { src: IMG + 'xgw-open.webp', cap: 'Đi dây phía sau panel' },
+      { src: IMG + 'xgw-setup.webp', cap: 'Loadbox đang đấu dây test' }
+    ]
+  },
+  {
+    id: 'wheel',
+    title: 'Wheel Speed Translation Box',
+    category: 'automotive',
+    status: 'In service',
+    tags: ['ECU VALIDATION', 'CAN'],
+    thumb: IMG + 'th-wheel.webp',
+    thumbAI: true,
+    card: 'Hộp đọc xung cảm biến tốc độ bánh xe, tính tốc độ và quãng đường, phát bản tin CAN cho ứng dụng taximeter. Sai số quãng đường < 0.53 % khi test.',
+    overview: 'Ứng dụng taximeter trên head unit cần tốc độ và quãng đường dạng bản tin CAN thay vì xung thô. Hộp đọc 4 kênh xung, tính tốc độ theo bán kính bánh và số xung mỗi vòng, cộng dồn quãng đường mỗi 10 ms và gửi lên CAN.',
+    credit: 'Phần cứng, test, tài liệu hướng dẫn sử dụng và harness.',
+    challenges: [
+      'Loại xung lỗi từ cảm biến: kiểm tra độ rộng và duty từng xung; xung ngoài ngưỡng vào bộ đếm lỗi và được bù trong công thức quãng đường.',
+      'Hiệu chỉnh và lưu dữ liệu trên hộp kín: hệ số Kv chỉnh bằng biến trở, quãng đường lưu qua các lần mất nguồn; USB virtual COM cho shell cấu hình và nạp firmware không cần mở hộp.'
+    ],
+    validation: [
+      'Kiểm tra bộ đếm lỗi khi duty ngoài ngưỡng, hiệu chỉnh bằng biến trở, bus CAN.',
+      'Quãng đường với máy phát xung NI USB-6221: 6 trường hợp 225 Hz – 1.7 kHz, 60 s – 87 phút, sai số 0.01 – 0.52 %.'
+    ],
+    outcome: 'Đã bàn giao; firmware cập nhật đến v1.0.8 (05/2024) theo công thức tốc độ mới của khách hàng.',
+    specs: [
+      ['Inputs', '4 kênh xung 1.5 Hz – 2 kHz, lọc theo duty và độ rộng xung'],
+      ['Outputs', 'CAN 500 kbps, chu kỳ 100 ms, Alive Counter + CRC-8'],
+      ['Power', '9–16 VDC, < 600 mA'],
+      ['PC', 'USB virtual COM'],
+      ['ODO error', '0.01 – 0.52 % (6 trường hợp đo)']
+    ],
+    images: [
+      { src: IMG + 'arc-wheel.webp', cap: 'PCBA cạnh layout Altium' },
+      { src: IMG + 'wheel-test.webp', cap: 'Test với máy phát xung' },
+      { src: IMG + 'wheel-box.webp', cap: 'Hộp hoàn thiện' },
+      { src: IMG + 'wheel-batch.webp', cap: 'Lô hộp hoàn thiện' },
+      { src: IMG + 'wheel-boards.webp', cap: 'Lô PCBA' },
+      { src: IMG + 'wheel-layout.webp', cap: 'Layout' }
+    ]
+  },
+  {
+    id: 'testbench',
+    title: 'MHU Test Bench',
+    category: 'automotive',
+    status: 'In service',
+    tags: ['ECU VALIDATION', 'System Integration'],
+    thumb: IMG + 'th-testbench.webp',
+    thumbAI: true,
+    card: 'Bench mô phỏng khoang lái cho test tích hợp MHU: cụm đồng hồ, màn trung tâm, nút vô-lăng, cần số, loa; harness và nguồn đi trong khung. Gần 30 bộ cho 5 dòng xe (09/2023 – 11/2024).',
+    overview:
+      'Test tích hợp hệ thống thông tin giải trí cần môi trường giống xe trên bàn lab: các module lắp đúng vị trí như trong xe, harness và nguồn đi bên trong khung. Mỗi dòng xe một bộ harness riêng; một số bộ đi kèm cáp cho cả thế hệ head unit cũ và mới.',
+    credit: 'Thiết kế, quản lý sản xuất và BOM; phần cơ khí do bộ phận khác thực hiện.',
+    specs: [
+      ['Modules', 'Cụm đồng hồ, màn trung tâm, nút vô-lăng, cần số, loa'],
+      ['Scope', 'Nguồn, harness, cơ khí lắp đặt'],
+      ['Quantity', 'Gần 30 bộ bench, 5 dòng xe, kèm cáp bổ sung']
+    ],
+    images: [
+      { src: IMG + 'tb-cockpit.webp', cap: 'Mặt bench với các module' },
+      { src: IMG + 'tb-box.webp', cap: 'Khung bench' },
+      { src: IMG + 'tb-wiring.webp', cap: 'Đi dây bên trong' },
+      { src: IMG + 'tb-mhu-board.webp', cap: 'Board MHU lắp trong bench, đấu harness và loa' }
+    ]
+  },
+  {
+    id: 'bob',
+    title: 'Breakout Box',
+    category: 'automotive',
+    status: 'In service',
+    tags: ['ECU VALIDATION', 'Test System'],
+    thumb: IMG + 'th-bob.webp',
+    thumbAI: true,
+    card: 'Breakout box mắc nối tiếp giữa wiring harness và ECU, đưa từng pin ra cặp jack 4 mm có jumper để đo, cấp tín hiệu, gắn tải và tạo lỗi hở mạch. Bản 91 / 105 pin, cáp adapter cho hơn 30 loại ECU.',
+    overview:
+      'Dùng khi validation và debug ECU: đo áp, dòng và quan sát tín hiệu trên từng pin mà không phải cắt harness; tháo jumper để ngắt đường tín hiệu, cấp tín hiệu hoặc mắc tải thay thế. Box dùng chung cho nhiều ECU, mỗi ECU một bộ cáp adapter nối qua inline connector 39 / 48 / 62 pin. Áp dụng cho VCU, BCM, Gateway, BMS, MHU, EPS, ESC, ACM, radar, camera, USS…',
+    credit: 'Thiết kế, quản lý sản xuất và BOM; phần cơ khí hộp nhôm do bộ phận khác thực hiện.',
+    challenges: [
+      'Connector và pinout khác nhau giữa các ECU: tách thành box dùng chung và cáp adapter riêng, thống nhất inline connector nên đổi ECU chỉ cần đổi cáp.',
+      'Chọn tiết diện dây 0.5 – 2.5 mm² theo dòng từng pin (nguồn, ngõ ra công suất, tín hiệu); đường CAN đi twisted pair.',
+      'Một số connector đối ứng không có sẵn trên thị trường: tra part number housing / terminal, chế theo mẫu ECU và in 3D backshell.'
+    ],
+    outcome: 'Mỗi ECU có bộ hồ sơ gồm pinout (màu dây, tiết diện, loại I/O, nguồn cấp, dòng max), sơ đồ đấu nối box – cáp, nhãn dây và BOM connector / terminal, đủ để đặt hàng và lắp lại.',
+    specs: [
+      ['Chức năng', 'Đo tín hiệu, cấp tín hiệu, gắn tải, open circuit từng pin'],
+      ['Kết cấu', 'Hộp nhôm, banana jack 4 mm + jumper, 91 / 105 pin'],
+      ['Cáp', 'Adapter theo ECU, inline connector 39 / 48 / 62 pin'],
+      ['Dây', '0.5 – 2.5 mm², twisted pair cho CAN'],
+      ['Phạm vi', 'Hơn 30 loại ECU, nhiều dòng xe (2022 – 2024)']
+    ],
+    images: [
+      { src: IMG + 'arc-bob.webp', cap: '' },
+      { src: IMG + 'bob-box.webp', cap: 'Mặt jack' },
+      { src: IMG + 'bob-harness.webp', cap: 'Harness đi kèm' },
+      { src: IMG + 'bob-rig-cabin.webp', cap: 'Breakout box trên bàn test, đấu nối với dây xe' },
+      { src: IMG + 'bob-rig-harness.webp', cap: 'Toàn cảnh bàn test với breakout box' },
+      { src: IMG + 'bob-cable-set.webp', cap: 'Bộ cáp chuyển đổi đấu nối ECU' },
+      { src: IMG + 'bob-cable-bundle.webp', cap: 'Bộ cáp đấu nối, đánh nhãn từng nhánh' }
     ]
   }
 ];

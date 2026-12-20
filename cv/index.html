@@ -116,6 +116,7 @@
   .project ul { padding-left: 3.6mm; }
   .project li { margin-bottom: 0.6mm; }
   .project li::marker { color: var(--copper); }
+  .project .more { color: var(--accent); font-weight: 600; white-space: nowrap; text-decoration: none; }
 
   .note { margin-top: 4mm; font-size: 7.6pt; color: var(--muted); }
   .foot { margin-top: 5mm; font-size: 7.4pt; color: var(--muted); }
@@ -214,27 +215,27 @@
     <div class="project">
       <div class="project-head"><h3>ESP32-P4 7″ MIPI HMI Gateway</h3><span class="tag t-personal">Dự án cá nhân</span></div>
       <p class="stack">Kiến trúc · Schematic · Layout PCB · Bring-up · Firmware SmartHome</p>
-      <ul><li>Gateway màn cảm ứng 7″ với 6 AI 24-bit, 4 DI cách ly, 2 relay. Firmware SmartHome bằng ESPHome + LVGL: giao diện 1024 × 600 qua MIPI-DSI, Wi-Fi/BLE qua ESP32-C6 (ESP-Hosted SDIO), tích hợp Home Assistant.</li></ul>
+      <ul><li>Gateway màn cảm ứng 7″ với 6 AI 24-bit, 4 DI cách ly, 2 relay. Firmware SmartHome bằng ESPHome + LVGL: giao diện 1024 × 600 qua MIPI-DSI, Wi-Fi/BLE qua ESP32-C6 (ESP-Hosted SDIO), tích hợp Home Assistant. <a class="more" href="https://homanhtinh9201.github.io/portfolio-embedded-iot/#case-egw32-p4">Xem chi tiết →</a></li></ul>
     </div>
     <div class="project">
       <div class="project-head"><h3>ESP32-S3 Dual-Radio Edge Gateway</h3><span class="tag t-proto">Prototype</span></div>
       <p class="stack">Kiến trúc · Schematic · Layout PCB · Bring-up · Firmware</p>
-      <ul><li>Gateway thu thập và điều khiển I/O cho tủ điện nhà máy, tòa nhà: ESP32-S3 chạy ứng dụng chính, ESP32-C6 xử lý Zigbee / Thread; Ethernet, Wi-Fi/BLE, LoRa, 4G Cat.1; 4 AI 4–20 mA 24-bit, 6 DI / 6 DO cách ly, 2 relay, RS-485 cách ly hoặc CAN, HMI 3.5″.</li></ul>
+      <ul><li>Gateway thu thập và điều khiển I/O cho tủ điện nhà máy, tòa nhà: ESP32-S3 chạy ứng dụng chính, ESP32-C6 xử lý Zigbee / Thread; Ethernet, Wi-Fi/BLE, LoRa, 4G Cat.1; 4 AI 4–20 mA 24-bit, 6 DI / 6 DO cách ly, 2 relay, RS-485 cách ly hoặc CAN, HMI 3.5″. <a class="more" href="https://homanhtinh9201.github.io/portfolio-embedded-iot/#case-egw32-s3">Xem chi tiết →</a></li></ul>
     </div>
     <div class="project">
       <div class="project-head"><h3>Data Logger 4G</h3><span class="tag t-prod">Production</span></div>
       <p class="stack">Nâng cấp 2G → 4G · Schematic · Layout PCB · Bring-up · Quản lý sản xuất</p>
-      <ul><li>Data logger công suất thấp cho trạm quan trắc áp lực, lưu lượng nước / khí: STM32L476, 4–20 mA / 0–24 V, đếm xung lưu lượng, RS-485 / RS-232, truyền định kỳ qua LTE Cat.1 / NB-IoT; pin dự phòng, solar, vỏ IP67. 3 revision nâng cấp 2G lên 4G, hơn 500 bộ cho 5 khách hàng.</li></ul>
+      <ul><li>Data logger công suất thấp cho trạm quan trắc áp lực, lưu lượng nước / khí: STM32L476, 4–20 mA / 0–24 V, đếm xung lưu lượng, RS-485 / RS-232, truyền định kỳ qua LTE Cat.1 / NB-IoT; pin dự phòng, solar, vỏ IP67. 3 revision nâng cấp 2G lên 4G, hơn 500 bộ cho 5 khách hàng. <a class="more" href="https://homanhtinh9201.github.io/portfolio-embedded-iot/#case-lte-node">Xem chi tiết →</a></li></ul>
     </div>
     <div class="project">
       <div class="project-head"><h3>BCM Loadbox</h3><span class="tag t-service">In service</span></div>
       <p class="stack">Kiến trúc hệ thống · Schematic · Layout PCB · Bring-up · Tài liệu API</p>
-      <ul><li>Hệ thống rack giả lập tải và Fault Insertion kiểm thử BCM ô tô: card main giao tiếp PC, card relay 32 kênh 2 A / 18 kênh 20 A, hơn 600 relay, đo áp / dòng từng chân. 2 phiên bản, tùy biến cho nhiều dòng xe bằng bộ cáp và pin map; bàn giao cho khách hàng OEM.</li></ul>
+      <ul><li>Hệ thống rack giả lập tải và Fault Insertion kiểm thử BCM ô tô: card main giao tiếp PC, card relay 32 kênh 2 A / 18 kênh 20 A, hơn 600 relay, đo áp / dòng từng chân. 2 phiên bản, tùy biến cho nhiều dòng xe bằng bộ cáp và pin map; bàn giao cho khách hàng OEM. <a class="more" href="https://homanhtinh9201.github.io/portfolio-embedded-iot/#case-bcm">Xem chi tiết →</a></li></ul>
     </div>
     <div class="project">
       <div class="project-head"><h3>SoM MPU MP2</h3><span class="tag t-design">Design</span></div>
       <p class="stack">Kiến trúc · Schematic · Layout PCB 6 lớp</p>
-      <ul><li>SoM Embedded Linux STM32MP257F (NPU, GPU) 55 × 40 mm theo kích thước và pinout Raspberry Pi CM5: LPDDR4, eMMC, PMIC, 2 PHY GbE, MIPI CSI/DSI, USB 3.0 hoặc PCIe; PCB 6 lớp kiểm soát trở kháng, 341 linh kiện.</li></ul>
+      <ul><li>SoM Embedded Linux STM32MP257F (NPU, GPU) 55 × 40 mm theo kích thước và pinout Raspberry Pi CM5: LPDDR4, eMMC, PMIC, 2 PHY GbE, MIPI CSI/DSI, USB 3.0 hoặc PCIe; PCB 6 lớp kiểm soát trở kháng, 341 linh kiện. <a class="more" href="https://homanhtinh9201.github.io/portfolio-embedded-iot/#case-mp2">Xem chi tiết →</a></li></ul>
     </div>
   </main>
 </div>
