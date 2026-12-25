@@ -50,10 +50,11 @@ window.PORTFOLIO_PROJECTS = [
     ],
     images: [
       { src: IMG + 'p4-run.webp', cap: 'Gateway chạy giao diện SmartHome "MT Home" (LVGL 1024 × 600), kết nối Home Assistant' },
-      { src: IMG + 'p4-iso.webp', cap: '3D render' },
+      { src: IMG + 'p4-enclosure.webp', cap: '3D render — hộp treo tường tách chi tiết: đế, nắp lưng, PCB, nắp màn hình' },
       { src: IMG + 'p4-top.webp', cap: '3D render — top: module ESP32-P4' },
       { src: IMG + 'p4-bot.webp', cap: '3D render — bottom: connector MIPI-DSI' },
-      { src: IMG + 'p4-enclosure.webp', cap: '3D render — hộp treo tường tách chi tiết: đế, nắp lưng, PCB, nắp màn hình' }
+      { src: IMG + 'p4-l1.webp', cap: 'Layout 2D L1 Top' },
+      { src: IMG + 'p4-l2.webp', cap: 'Layout 2D L2 Bottom' }
     ]
   },
   {
@@ -316,6 +317,117 @@ window.PORTFOLIO_PROJECTS = [
       { src: IMG + 'logger-batch.webp', cap: 'Một lô logger trước khi giao' },
       { src: IMG + 'logger-field1.webp', cap: 'Lắp đặt và cấu hình ngoài hiện trường' },
       { src: IMG + 'logger-field2.webp', cap: 'Lắp tại điểm đo trên tuyến ống' }
+    ]
+  },
+  {
+    id: 'eth-node',
+    title: 'Wi-Fi / Ethernet Sensor Node',
+    category: 'iot',
+    featured: true,
+    status: 'Production',
+    tags: ['IOT', 'Ethernet'],
+    thumb: IMG + 'th-eth-node.webp',
+    thumbAI: true,
+    card: 'Node cảm biến ESP32-S3 cho tủ điện và phòng máy: Ethernet 10/100, Wi-Fi / BLE, 2 AI 4–20 mA, 4 DI cách ly, 2 relay, RS-485, cổng LCD cảm ứng.',
+    overview: 'Node đọc cảm biến và điều khiển relay tại tủ điện, phòng máy, nhà kính: kết nối server qua Ethernet hoặc Wi-Fi, đọc cảm biến 4–20 mA và thiết bị Modbus RTU, hiển thị tại chỗ trên LCD cảm ứng. Rev3.0 chuyển từ ESP32-WROVER sang ESP32-S3 và gom toàn bộ I/O về một hàng terminal rút được.',
+    credit: 'Kiến trúc, schematic, layout, bring-up.',
+    challenges: [
+      '<strong>Ethernet trên PCB 2 lớp:</strong> biến áp cách ly nằm trên board, jack RJ45 đặt rời. Cặp RX dài 12.5 / 13.9 mm, cặp TX 32.9 / 34.6 mm, đi hoàn toàn trên lớp Top.',
+      '<strong>I/O ra dây dài:</strong> mỗi kênh AI có cầu chì và TVS, DI cách ly quang, RS-485 có TVS và bộ ngắt dòng TBU. Linh kiện bảo vệ đặt ngay sau terminal.'
+    ],
+    firmware: [
+      '<strong>Nền tảng:</strong> ESP-IDF và FreeRTOS cho ESP32-S3.',
+      '<strong>Kết nối:</strong> Ethernet qua SPI, Wi-Fi station, gửi dữ liệu lên MQTT. Cài đặt lần đầu qua SoftAP với trang web tự mở.',
+      '<strong>Cảm biến:</strong> đọc nhiệt độ, độ ẩm và CO2 qua I2C theo chu kỳ chỉnh được, đếm xung, đọc kênh AI có hiệu chuẩn lưu trong NVS.',
+      '<strong>RS-485:</strong> Modbus RTU slave, baud và địa chỉ cấu hình được.',
+      '<strong>Hiển thị:</strong> cấu hình LED 7 đoạn 4 số hoặc 3 số, chọn cảm biến hiển thị.'
+    ],
+    validation: [
+      'Kiểm tra nguồn: buck 5 V, 3.3 V, boost 12 V cho cảm biến, tự chuyển VIN / USB.',
+      'Kiểm tra kết nối: Ethernet link + DHCP, Wi-Fi, MQTT.',
+      'Kiểm tra I/O: AI 4–20 mA, DI, đóng cắt relay, RS-485 Modbus với cảm biến đất.',
+      'Kiểm tra LCD: hiển thị giá trị đo, trạng thái mạng và MQTT.'
+    ],
+    outcome: [
+      'Rev1.1 chạy đủ Ethernet, Wi-Fi và I/O; bản có màn hình đọc cảm biến đất 7 thông số và đẩy dữ liệu lên MQTT.',
+      'Rev3.0 đã có PCBA: ESP32-S3, 4 DI cách ly, terminal rút được 24 chân.'
+    ],
+    specs: [
+      ['MCU', 'ESP32-S3-WROOM-1U'],
+      ['Ethernet', '1 cổng 10/100, RJ45 rời'],
+      ['Wireless', 'Wi-Fi 2.4 GHz, BLE, anten ngoài U.FL'],
+      ['AI', '2 kênh 4–20 mA, shunt 100 Ω'],
+      ['DI', '4 kênh cách ly quang, dry contact'],
+      ['Relay', '2 kênh NO'],
+      ['Fieldbus', '1 RS-485, tự chuyển hướng, trở 120 Ω chọn bằng jumper'],
+      ['Mở rộng', '1 cổng I2C'],
+      ['HMI', 'LCD SPI cảm ứng hoặc module LED 7 đoạn 2 hàng × 3 số qua FFC 20 chân, buzzer'],
+      ['Power', 'VIN đến 36 VDC hoặc USB, tự chuyển; nguồn cảm biến 12 V'],
+      ['PCB', '2 lớp, 82 × 78 mm'],
+      ['Phần mềm', 'KiCad']
+    ],
+    images: [
+      { src: IMG + 'seg7-device.webp', cap: 'Thiết bị nhiệt ẩm, module LED 7 đoạn' },
+      { src: IMG + 'enode3-pcba.webp', cap: 'PCBA Rev3.0' },
+      { src: IMG + 'enode3-iso.webp', cap: '3D render Rev3.0' },
+      { src: IMG + 'enode3-top.webp', cap: '3D top' },
+      { src: IMG + 'enode3-bot.webp', cap: '3D bottom' },
+      { src: IMG + 'enode3-l1.webp', cap: 'Layout 2D L1 Top' },
+      { src: IMG + 'enode3-l2.webp', cap: 'Layout 2D L2 Bottom' },
+      { src: IMG + 'seg7-iso.webp', cap: '3D render module LED 7 đoạn' },
+      { src: IMG + 'seg7-top.webp', cap: 'Module LED 7 đoạn top' },
+      { src: IMG + 'seg7-bot.webp', cap: 'Module LED 7 đoạn bottom' }
+    ]
+  },
+  {
+    id: 'gwlite-assistant',
+    title: 'AI Voice Assistant',
+    category: 'iot',
+    featured: true,
+    status: 'Dự án cá nhân',
+    tags: ['FIRMWARE', 'Voice AI'],
+    thumb: IMG + 'th-gwlite.webp',
+    thumbAI: true,
+    card: 'Trợ lý giọng nói tiếng Việt trên ESP32-S3: wake word on-device, Home Assistant Assist + Gemini, màn cảm ứng 480 × 320, điều khiển thiết bị trong nhà và nhạc.',
+    overview: 'Thiết bị treo tường cho hệ SmartHome: nhận lệnh giọng nói, trả lời bằng giọng đọc, hiển thị trạng thái nhà. Board GWHomeLite (ESP32-S3 N16R8), mic INMP441, ampli MAX98357A, pin 2500 mAh.',
+    credit: 'Board GWHomeLite: kiến trúc, schematic, layout, bring-up. Firmware, component C++ tùy biến, giao diện, tích hợp Home Assistant, vỏ in 3D.',
+    challenges: [
+      '<strong>Audio full-duplex:</strong> mic và ampli chung một bus I2S 48 kHz; component decimation 48 → 16 kHz cấp audio cho wake word và Assist.',
+      '<strong>Tăng âm lượng loa nhỏ:</strong> component xử lý giọng nói trước ampli: high-pass 220 Hz, presence +6 dB tại 2.8 kHz, gain 18 dB, compressor và soft limiter; độ to cảm nhận tăng ~11 dB.',
+      '<strong>Ổn định khi phát:</strong> ghi flash (NVS) chỉ khi không phát âm thanh, loại bỏ gián đoạn DMA I2S do cache bị khóa khi ghi flash.',
+      '<strong>Cảm ứng điện trở:</strong> driver XPT2046 với hiệu chuẩn affine 6 hệ số, kiểm tra tính hợp lệ khi lưu, vùng biên 14 px chống chạm do vỏ đè.'
+    ],
+    firmware: [
+      '<strong>Nền tảng:</strong> ESPHome trên ESP-IDF, 4 component C++ tự viết: decimation mic, speech booster, touch, battery gauge.',
+      '<strong>Voice pipeline:</strong> micro_wake_word "Hey Mycroft" / "Hey Jarvis" chạy on-device, VAD, noise suppression, auto gain; audio gửi Home Assistant qua ESPHome API chỉ sau wake word hoặc khi chạm.',
+      '<strong>Home Assistant Assist:</strong> STT và hội thoại bằng Google Gemini, TTS tiếng Việt; thiết bị và kịch bản tiếng Việt (đèn, điều hòa, ổ cắm, bể cá, nhạc) cấp cho AI dưới dạng tool.',
+      '<strong>Hẹn giờ bằng giọng nói:</strong> đếm ngược trên màn hình, chuông báo phát từ file trên flash.',
+      '<strong>Giao diện LVGL:</strong> 4 trang Chờ / Trợ lý / Nhà / Cài đặt; giờ, thời tiết, trạng thái nhà, 8 ô điều khiển nhanh, âm lượng, độ nhạy mic, chọn wake word, test loa / mic, hiệu chuẩn cảm ứng.',
+      '<strong>Nguồn:</strong> MAX17055 đo dung lượng, điện áp, dòng pin; IP5306 quản lý sạc.'
+    ],
+    outcome: [
+      'Vận hành thực tế: điều khiển đèn, điều hòa, ổ cắm, bể cá qua gateway ESP32-P4 và phát nhạc YouTube Music qua Music Assistant bằng giọng nói tiếng Việt.',
+      'Màu giao diện đồng bộ với gateway ESP32-P4; đổi mô hình AI trong Home Assistant không cần nạp lại firmware.'
+    ],
+    specs: [
+      ['MCU', 'ESP32-S3 N16R8, 16 MB flash, 8 MB PSRAM'],
+      ['Màn hình', 'ILI9486 480 × 320 SPI, cảm ứng điện trở XPT2046'],
+      ['Audio', 'Mic I2S INMP441, ampli I2S MAX98357A'],
+      ['Nguồn', 'Pin Li-ion 2500 mAh, IP5306, gauge MAX17055'],
+      ['Kết nối', 'Wi-Fi, ESPHome API (mã hóa), OTA'],
+      ['PCB', '2 lớp, 66.5 × 60 mm'],
+      ['Vỏ', 'In 3D, giá treo tường'],
+      ['Phần mềm', 'ESPHome, ESP-IDF, LVGL, Home Assistant, Gemini']
+    ],
+    images: [
+      { src: IMG + 'gwlite-run.webp', cap: 'Giao diện trang Chờ' },
+      { src: IMG + 'gwlite-case.webp', cap: '3D render hộp' },
+      { src: IMG + 'gwlite-enclosure.webp', cap: '3D render hộp tách chi tiết' },
+      { src: IMG + 'gwlite-iso.webp', cap: '3D render' },
+      { src: IMG + 'gwlite-top.webp', cap: '3D top' },
+      { src: IMG + 'gwlite-bot.webp', cap: '3D bottom' },
+      { src: IMG + 'gwlite-l1.webp', cap: 'Layout 2D L1 Top' },
+      { src: IMG + 'gwlite-l2.webp', cap: 'Layout 2D L2 Bottom' }
     ]
   },
   {
@@ -604,56 +716,6 @@ window.PORTFOLIO_PROJECTS = [
       { src: IMG + 'nodecam-3d-front.webp', cap: '3D render mặt trước' },
       { src: IMG + 'nodecam-3d-back.webp', cap: '3D render mặt sau' },
       { src: IMG + 'nodecam-flow.svg', cap: 'Sơ đồ xử lý' }
-    ]
-  },
-  {
-    id: 'gwlite-assistant',
-    title: 'GW Lite AI Voice Assistant',
-    category: 'iot',
-    status: 'Dự án cá nhân',
-    tags: ['FIRMWARE', 'Voice AI'],
-    thumb: IMG + 'th-gwlite.webp',
-    thumbAI: true,
-    card: 'Trợ lý giọng nói tiếng Việt trên ESP32-S3: wake word on-device, Home Assistant Assist + Gemini, màn cảm ứng 480 × 320, điều khiển thiết bị trong nhà và nhạc.',
-    overview: 'Thiết bị để bàn cho hệ SmartHome: nhận lệnh giọng nói, trả lời bằng giọng đọc, hiển thị trạng thái nhà. Board GWHomeLite (ESP32-S3 N16R8), mic INMP441, ampli MAX98357A, pin 2500 mAh.',
-    credit: 'Board GWHomeLite: kiến trúc, schematic, layout, bring-up. Firmware, component C++ tùy biến, giao diện, tích hợp Home Assistant, vỏ in 3D.',
-    challenges: [
-      '<strong>Audio full-duplex:</strong> mic và ampli chung một bus I2S 48 kHz; component decimation 48 → 16 kHz cấp audio cho wake word và Assist.',
-      '<strong>Tăng âm lượng loa nhỏ:</strong> component xử lý giọng nói trước ampli: high-pass 220 Hz, presence +6 dB tại 2.8 kHz, gain 18 dB, compressor và soft limiter; độ to cảm nhận tăng ~11 dB.',
-      '<strong>Ổn định khi phát:</strong> ghi flash (NVS) chỉ khi không phát âm thanh, loại bỏ gián đoạn DMA I2S do cache bị khóa khi ghi flash.',
-      '<strong>Cảm ứng điện trở:</strong> driver XPT2046 với hiệu chuẩn affine 6 hệ số, kiểm tra tính hợp lệ khi lưu, vùng biên 14 px chống chạm do vỏ đè.'
-    ],
-    firmware: [
-      '<strong>Nền tảng:</strong> ESPHome trên ESP-IDF, 4 component C++ tự viết: decimation mic, speech booster, touch, battery gauge.',
-      '<strong>Voice pipeline:</strong> micro_wake_word "Hey Mycroft" / "Hey Jarvis" chạy on-device, VAD, noise suppression, auto gain; audio gửi Home Assistant qua ESPHome API chỉ sau wake word hoặc khi chạm.',
-      '<strong>Home Assistant Assist:</strong> STT và hội thoại bằng Google Gemini, TTS tiếng Việt; thiết bị và kịch bản tiếng Việt (đèn, điều hòa, ổ cắm, bể cá, nhạc) cấp cho AI dưới dạng tool.',
-      '<strong>Hẹn giờ bằng giọng nói:</strong> đếm ngược trên màn hình, chuông báo phát từ file trên flash.',
-      '<strong>Giao diện LVGL:</strong> 4 trang Chờ / Trợ lý / Nhà / Cài đặt; giờ, thời tiết, trạng thái nhà, 8 ô điều khiển nhanh, âm lượng, độ nhạy mic, chọn wake word, test loa / mic, hiệu chuẩn cảm ứng.',
-      '<strong>Nguồn:</strong> MAX17055 đo dung lượng, điện áp, dòng pin; IP5306 quản lý sạc.'
-    ],
-    outcome: [
-      'Vận hành thực tế: điều khiển đèn, điều hòa, ổ cắm, bể cá qua gateway ESP32-P4 và phát nhạc YouTube Music qua Music Assistant bằng giọng nói tiếng Việt.',
-      'Màu giao diện đồng bộ với gateway ESP32-P4; đổi mô hình AI trong Home Assistant không cần nạp lại firmware.'
-    ],
-    specs: [
-      ['MCU', 'ESP32-S3 N16R8, 16 MB flash, 8 MB PSRAM'],
-      ['Màn hình', 'ILI9486 480 × 320 SPI, cảm ứng điện trở XPT2046'],
-      ['Audio', 'Mic I2S INMP441, ampli I2S MAX98357A'],
-      ['Nguồn', 'Pin Li-ion 2500 mAh, IP5306, gauge MAX17055'],
-      ['Kết nối', 'Wi-Fi, ESPHome API (mã hóa), OTA'],
-      ['PCB', '2 lớp, 66.5 × 60 mm'],
-      ['Vỏ', 'In 3D, giá để bàn'],
-      ['Phần mềm', 'ESPHome, ESP-IDF, LVGL, Home Assistant, Gemini']
-    ],
-    images: [
-      { src: IMG + 'gwlite-run.webp', cap: 'Giao diện trang Chờ' },
-      { src: IMG + 'gwlite-case.webp', cap: '3D render hộp' },
-      { src: IMG + 'gwlite-enclosure.webp', cap: '3D render hộp tách chi tiết' },
-      { src: IMG + 'gwlite-iso.webp', cap: '3D render' },
-      { src: IMG + 'gwlite-top.webp', cap: '3D top' },
-      { src: IMG + 'gwlite-bot.webp', cap: '3D bottom' },
-      { src: IMG + 'gwlite-l1.webp', cap: 'Layout 2D L1 Top' },
-      { src: IMG + 'gwlite-l2.webp', cap: 'Layout 2D L2 Bottom' }
     ]
   },
   {
@@ -966,65 +1028,6 @@ window.PORTFOLIO_PROJECTS = [
       { src: IMG + 'lora-node-bot.webp', cap: '3D bottom' },
       { src: IMG + 'lora-node-l1.webp', cap: 'Layout 2D L1 Top' },
       { src: IMG + 'lora-node-l2.webp', cap: 'Layout 2D L2 Bottom' }
-    ]
-  },
-  {
-    id: 'eth-node',
-    title: 'Wi-Fi / Ethernet Sensor Node',
-    category: 'iot',
-    status: 'Prototype',
-    tags: ['IOT', 'Ethernet'],
-    thumb: IMG + 'th-eth-node.webp',
-    thumbAI: true,
-    card: 'Node cảm biến ESP32-S3 cho tủ điện và phòng máy: Ethernet 10/100, Wi-Fi / BLE, 2 AI 4–20 mA, 4 DI cách ly, 2 relay, RS-485, cổng LCD cảm ứng.',
-    overview: 'Node đọc cảm biến và điều khiển relay tại tủ điện, phòng máy, nhà kính: kết nối server qua Ethernet hoặc Wi-Fi, đọc cảm biến 4–20 mA và thiết bị Modbus RTU, hiển thị tại chỗ trên LCD cảm ứng. Rev3.0 chuyển từ ESP32-WROVER sang ESP32-S3 và gom toàn bộ I/O về một hàng terminal rút được.',
-    credit: 'Kiến trúc, schematic, layout, bring-up.',
-    challenges: [
-      '<strong>Ethernet trên PCB 2 lớp:</strong> biến áp cách ly nằm trên board, jack RJ45 đặt rời. Cặp RX dài 12.5 / 13.9 mm, cặp TX 32.9 / 34.6 mm, đi hoàn toàn trên lớp Top.',
-      '<strong>I/O ra dây dài:</strong> mỗi kênh AI có cầu chì và TVS, DI cách ly quang, RS-485 có TVS và bộ ngắt dòng TBU. Linh kiện bảo vệ đặt ngay sau terminal.'
-    ],
-    firmware: [
-      '<strong>Nền tảng:</strong> ESP-IDF và FreeRTOS cho ESP32-S3.',
-      '<strong>Kết nối:</strong> Ethernet qua SPI, Wi-Fi station, gửi dữ liệu lên MQTT. Cài đặt lần đầu qua SoftAP với trang web tự mở.',
-      '<strong>Cảm biến:</strong> đọc nhiệt độ, độ ẩm và CO2 qua I2C theo chu kỳ chỉnh được, đếm xung, đọc kênh AI có hiệu chuẩn lưu trong NVS.',
-      '<strong>RS-485:</strong> Modbus RTU slave, baud và địa chỉ cấu hình được.',
-      '<strong>Hiển thị:</strong> cấu hình LED 7 đoạn 4 số hoặc 3 số, chọn cảm biến hiển thị.'
-    ],
-    validation: [
-      'Kiểm tra nguồn: buck 5 V, 3.3 V, boost 12 V cho cảm biến, tự chuyển VIN / USB.',
-      'Kiểm tra kết nối: Ethernet link + DHCP, Wi-Fi, MQTT.',
-      'Kiểm tra I/O: AI 4–20 mA, DI, đóng cắt relay, RS-485 Modbus với cảm biến đất.',
-      'Kiểm tra LCD: hiển thị giá trị đo, trạng thái mạng và MQTT.'
-    ],
-    outcome: [
-      'Rev1.1 chạy đủ Ethernet, Wi-Fi và I/O; bản có màn hình đọc cảm biến đất 7 thông số và đẩy dữ liệu lên MQTT.',
-      'Rev3.0 đã có PCBA: ESP32-S3, 4 DI cách ly, terminal rút được 24 chân.'
-    ],
-    specs: [
-      ['MCU', 'ESP32-S3-WROOM-1U'],
-      ['Ethernet', '1 cổng 10/100, RJ45 rời'],
-      ['Wireless', 'Wi-Fi 2.4 GHz, BLE, anten ngoài U.FL'],
-      ['AI', '2 kênh 4–20 mA, shunt 100 Ω'],
-      ['DI', '4 kênh cách ly quang, dry contact'],
-      ['Relay', '2 kênh NO'],
-      ['Fieldbus', '1 RS-485, tự chuyển hướng, trở 120 Ω chọn bằng jumper'],
-      ['Mở rộng', '1 cổng I2C'],
-      ['HMI', 'LCD SPI cảm ứng hoặc module LED 7 đoạn 2 hàng × 3 số qua FFC 20 chân, buzzer'],
-      ['Power', 'VIN đến 36 VDC hoặc USB, tự chuyển; nguồn cảm biến 12 V'],
-      ['PCB', '2 lớp, 82 × 78 mm'],
-      ['Phần mềm', 'KiCad']
-    ],
-    images: [
-      { src: IMG + 'seg7-device.webp', cap: 'Thiết bị nhiệt ẩm, module LED 7 đoạn' },
-      { src: IMG + 'enode3-pcba.webp', cap: 'PCBA Rev3.0' },
-      { src: IMG + 'enode3-iso.webp', cap: '3D render Rev3.0' },
-      { src: IMG + 'enode3-top.webp', cap: '3D top' },
-      { src: IMG + 'enode3-bot.webp', cap: '3D bottom' },
-      { src: IMG + 'enode3-l1.webp', cap: 'Layout 2D L1 Top' },
-      { src: IMG + 'enode3-l2.webp', cap: 'Layout 2D L2 Bottom' },
-      { src: IMG + 'seg7-iso.webp', cap: '3D render module LED 7 đoạn' },
-      { src: IMG + 'seg7-top.webp', cap: 'Module LED 7 đoạn top' },
-      { src: IMG + 'seg7-bot.webp', cap: 'Module LED 7 đoạn bottom' }
     ]
   },
   {

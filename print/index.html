@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Tinh Ho — Portfolio (bản in)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 13mm 14mm 14mm; }
+  :root { --text:#161a20; --muted:#5c6570; --accent:#0f6e6e; --soft:rgba(15,110,110,.1); --line:rgba(18,21,26,.14); --bg:#f3f5f6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Instrument Sans", system-ui, sans-serif; color: var(--text); font-size: 9.6pt; line-height: 1.45; }
+  h1, h2 { font-family: "Newsreader", Georgia, serif; font-weight: 600; line-height: 1.1; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .page-break { break-before: page; }
+  strong { font-weight: 600; }
+
+  /* ---- trang chủ ---- */
+  .home-head { display: flex; gap: 8mm; align-items: center; border-bottom: 2px solid var(--accent); padding-bottom: 6mm; }
+  .home-head img { width: 30mm; height: 30mm; border-radius: 50%; object-fit: cover; }
+  .kicker { font-family: "IBM Plex Mono", monospace; font-size: 8pt; letter-spacing: .12em; color: var(--accent); }
+  .home-head h1 { font-size: 34pt; margin: 1mm 0 2mm; }
+  .contact { display: flex; flex-wrap: wrap; gap: 1mm 6mm; font-size: 8.8pt; color: var(--muted); }
+  .contact b { color: var(--text); font-weight: 600; }
+  .lead { font-size: 11pt; line-height: 1.5; margin: 6mm 0 5mm; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; list-style: none; margin-bottom: 7mm; }
+  .metrics li { background: var(--bg); padding: 3mm 3.5mm; border-left: 2px solid var(--accent); }
+  .metrics strong { display: block; font-family: "Newsreader", serif; font-size: 20pt; color: var(--accent); line-height: 1; margin-bottom: 1mm; }
+  .metrics span { font-size: 8pt; color: var(--muted); }
+  .sec-title { font-size: 15pt; margin: 0 0 3mm; }
+  .caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; list-style: none; margin-bottom: 6mm; }
+  .caps > li { border: 1px solid var(--line); padding: 3mm 3.5mm; break-inside: avoid; }
+  .caps .idx { font-family: "IBM Plex Mono", monospace; font-size: 7.5pt; color: var(--accent); }
+  .caps h3 { font-size: 10pt; margin: .5mm 0 1.2mm; }
+  .caps ul { padding-left: 3.5mm; font-size: 8.3pt; color: #333a42; }
+  .caps ul li { margin-bottom: .4mm; }
+
+  table.list { width: 100%; border-collapse: collapse; font-size: 8.1pt; line-height: 1.38; }
+  table.list th, table.list td { text-align: left; padding: 1mm 2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.list thead th { font-family: "IBM Plex Mono", monospace; font-size: 7.3pt; color: var(--muted); font-weight: 500; letter-spacing: .05em; }
+  table.list td:first-child { font-weight: 600; white-space: nowrap; }
+  table.list td:nth-child(2) { white-space: nowrap; }
+  table.list td.pg { text-align: right; font-family: "IBM Plex Mono", monospace; color: var(--muted); }
+  .group-row td { background: var(--bg); font-family: "IBM Plex Mono", monospace; font-size: 7.4pt; letter-spacing: .08em; color: var(--accent); font-weight: 500 !important; }
+
+  /* ---- dự án ---- */
+  .case-meta { font-family: "IBM Plex Mono", monospace; font-size: 8pt; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
+  .case h2 { font-size: 21pt; margin: 1mm 0 2.5mm; }
+  .case-head { display: grid; grid-template-columns: 1fr 72mm; gap: 6mm; align-items: start; margin-bottom: 4mm; }
+  .case-head .thumb { width: 72mm; height: 54mm; object-fit: cover; border: 1px solid var(--line); display: block; }
+  .case-head .ov { font-size: 9.4pt; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.5mm; margin-bottom: 4mm; }
+  .tag { font-family: "IBM Plex Mono", monospace; font-size: 7.2pt; padding: .6mm 2mm; border: 1px solid var(--line); color: var(--muted); }
+  .tag.st { background: var(--soft); color: var(--accent); border-color: transparent; font-weight: 500; }
+  .tag.st.personal { background: rgba(110,90,170,.1); color: #5b4a99; }
+  .sec { margin-bottom: 4mm; }
+  .sec h3 { font-size: 10.5pt; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 1mm; margin-bottom: 2mm; break-after: avoid; }
+  .sec p { margin-bottom: 1.5mm; }
+  .sec ul { padding-left: 4.5mm; }
+  .sec li { margin-bottom: 1.2mm; }
+  table.specs { width: 100%; border-collapse: collapse; font-size: 8.4pt; margin-top: 2mm; }
+  table.specs th, table.specs td { text-align: left; padding: 1.1mm 2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.specs th { width: 26%; font-weight: 600; background: var(--bg); }
+  table.specs thead th { background: var(--accent); color: #fff; width: auto; }
+  table.specs tr { break-inside: avoid; }
+  .credit { margin-top: 2.5mm; padding: 2mm 3mm; background: var(--soft); border-left: 2px solid var(--accent); font-size: 8.8pt; }
+  .credit strong { margin-right: 2mm; }
+  .note { font-size: 8.3pt; color: var(--muted); margin-top: 1.5mm; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .gallery figure { break-inside: avoid; border: 1px solid var(--line); background: #fff; }
+  .gallery img { display: block; width: 100%; height: 50mm; object-fit: contain; background: #f6f7f8; }
+  .gallery figcaption { font-size: 7.6pt; color: var(--muted); padding: 1.2mm 2mm; border-top: 1px solid var(--line); }
+  .gallery-title { break-before: auto; }
+
+  .foot { margin-top: 6mm; font-size: 8pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 2mm; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<main id="doc"></main>
+
+<script src="../assets/js/projects.js?v=6.7"></script>
+<script>
+(() => {
+  const P = window.PORTFOLIO_PROJECTS || [];
+  const CATS = Object.fromEntries((window.PORTFOLIO_CATEGORIES || []).map((c) => [c.id, c.label]));
+  const fix = (s) => String(s).replace(/^\.\/assets\//, '../assets/');
+  const list = (a) => (a || []).map((x) => `<li>${x}</li>`).join('');
+  const block = (v) => !v ? '' : Array.isArray(v) ? `<ul>${list(v)}</ul>` : `<p>${v}</p>`;
+  const sec = (t, inner) => inner ? `<div class="sec"><h3>${t}</h3>${inner}</div>` : '';
+  const statusTag = (s) => s ? `<span class="tag st${/cá nhân/.test(s) ? ' personal' : ''}">${s}</span>` : '';
+  const dataTables = (arr) => (arr || []).map((tb) =>
+    `${tb.title ? `<p style="margin-top:2mm"><strong>${tb.title}</strong></p>` : ''}<table class="specs"><thead><tr>${tb.head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${
+      tb.rows.map((r) => `<tr>${r.map((c, i) => i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('');
+
+  const PAGES = (new URLSearchParams(location.search).get('p') || '').split(',');
+  const SKIP = {
+    'egw32-s3': ['egw32-s3-iso.webp', 'egw32-s3-top.webp', 'egw32-s3-bot.webp'],
+    'bcm': ['bcm-gen1.webp', 'bcm-card-wired.webp', 'bcm-scope.webp', 'bcm-bench-ai.webp'],
+    'mp2': ['mp2-bot.webp', 'mp2-l2.webp', 'mp2-l5.webp'],
+    'gwlite-assistant': ['gwlite-iso.webp', 'gwlite-case.webp'],
+    'eth-node': ['enode3-iso.webp', 'enode3-bot.webp', 'seg7-top.webp', 'seg7-bot.webp']
+  };
+  const SKIP_SEC = { 'mp2': ['Matching length &amp; trở kháng'] };
+  const featured = P.filter((p) => p.featured && p.category !== 'software');
+  const software = P.filter((p) => p.category === 'software');
+  const others = P.filter((p) => !p.featured && p.category !== 'software');
+
+  /* ---------- trang chủ ---------- */
+  const caps = [
+    ['Kiến trúc hệ thống', ['Phân tích yêu cầu, chọn linh kiện chủ chốt', 'Kiến trúc nguồn, bus giao tiếp, tài nguyên chân', 'Bài toán cơ khí, nhiệt, môi trường', 'Tối ưu cho sản xuất, kiểm thử và chuỗi cung ứng']],
+    ['Schematic', ['Thiết kế mạch chức năng và nguồn chuẩn xác', 'Tư duy bảo vệ và chống nhiễu ngay từ nguyên lý', 'Tổ chức bản vẽ chuyên nghiệp, kiểm soát lỗi']],
+    ['Layout PCB', ['Thiết kế stack-up, kiểm soát trở kháng', 'Toàn vẹn tín hiệu (SI) và toàn vẹn nguồn (PI)', 'Quy hoạch bố trí linh kiện, phân vùng nhiễu', 'Tương thích điện từ (EMC), quản lý nhiệt', 'Tối ưu sản xuất (DFM), kiểm tra lỗi']],
+    ['Bring-Up', ['Quy trình cấp nguồn an toàn, kiểm tra tĩnh', 'Sử dụng thành thạo thiết bị đo lường phòng lab', 'Gỡ lỗi phần cứng, xử lý tình huống thực tế', 'Kiểm thử độ tin cậy và tài liệu hóa']],
+    ['Firmware &amp; Test', ['C / C++ trên ESP-IDF, FreeRTOS, STM32 HAL', 'UART, SPI, I2C, RS-485 Modbus RTU, CAN', 'Ethernet, Wi-Fi, BLE, Zigbee, 4G, MQTT', 'Firmware verify cho từng khối phần cứng', 'Phần mềm test trên PC bằng Python, PyQt6']],
+    ['Sản xuất &amp; đội nhóm', ['Chuyển giao Gerber, BOM, Pick &amp; Place, kiểm soát phiên bản', 'Làm việc với nhà cung cấp và gia công PCBA', 'Triển khai quy trình kiểm thử sản xuất', 'Phân công, quản lý tiến độ, hướng dẫn kỹ thuật']]
+  ];
+  const row = (p, pg) => `<tr><td>${p.title}</td><td>${p.status || ''}</td><td>${p.card || ''}</td>${pg !== undefined ? `<td class="pg">${pg}</td>` : ''}</tr>`;
+
+  const home = `
+    <section>
+      <div class="home-head">
+        <img src="../cv/avatar.png" alt="">
+        <div>
+          <p class="kicker">EMBEDDED / IOT HARDWARE ENGINEER</p>
+          <h1>Tinh Ho</h1>
+          <div class="contact">
+            <span><b>Email</b> homanhtinhcto@gmail.com</span>
+            <span><b>Phone / Zalo</b> 035 312 3920</span>
+            <span><b>Portfolio</b> homanhtinh9201.github.io/portfolio-embedded-iot</span>
+          </div>
+        </div>
+      </div>
+      <p class="lead">Kỹ sư Embedded / IoT Hardware Engineer 7 năm kinh nghiệm trong phần cứng điện tử bao gồm: gia công, lắp ráp,
+        thiết kế PCB, firmware kiểm thử / verify; trực tiếp triển khai và bring-up nhiều dự án thực tế
+        từ Industrial IoT / Edge đến các hệ thống giả lập và kiểm thử phần cứng Automotive ECU Validation.</p>
+      <ul class="metrics">
+        <li><strong>7</strong><span>năm phần cứng (12/2019 – nay)</span></li>
+        <li><strong>20+</strong><span>board đã thiết kế</span></li>
+        <li><strong>5</strong><span>dòng MCU đã viết firmware: ESP32-S3, C5, C6, P4, STM32U5</span></li>
+        <li><strong>6L</strong><span>stack-up impedance control</span></li>
+      </ul>
+      <h2 class="sec-title">Năng lực</h2>
+      <ul class="caps">${caps.map((c, i) => `<li><span class="idx">0${i + 1}</span><h3>${c[0]}</h3><ul>${list(c[1])}</ul></li>`).join('')}</ul>
+    </section>
+    <section class="page-break">
+      <h2 class="sec-title">Dự án tiêu biểu</h2>
+      <table class="list" style="margin-bottom:4.5mm"><thead><tr><th>DỰ ÁN</th><th>TRẠNG THÁI</th><th>MÔ TẢ</th><th style="text-align:right">TRANG</th></tr></thead>
+        <tbody>${featured.map((p, i) => row(p, PAGES[i] || '')).join('')}</tbody></table>
+      <h2 class="sec-title">Software, Tool</h2>
+      <table class="list" style="margin-bottom:4.5mm"><thead><tr><th>PHẦN MỀM</th><th>TRẠNG THÁI</th><th>CÔNG NGHỆ</th></tr></thead>
+        <tbody>${software.map((p) => `<tr><td>${p.title}</td><td>${p.status || ''}</td><td>${(p.stack || []).join(', ')}</td></tr>`).join('')}</tbody></table>
+      <h2 class="sec-title">Dự án khác</h2>
+      <table class="list"><thead><tr><th>DỰ ÁN</th><th>TRẠNG THÁI</th><th>NHÓM</th></tr></thead>
+        <tbody>${[...new Set(others.map((p) => p.category))].map((c) =>
+          others.filter((p) => p.category === c).map((p) => `<tr><td>${p.title}</td><td>${p.status || ''}</td><td>${(p.tags || []).join(' · ')}</td></tr>`).join('')).join('')}</tbody></table>
+    </section>`;
+
+  /* ---------- chi tiết dự án ---------- */
+  const caseHtml = (p) => {
+    const specs = (p.specs || []).length ? `<table class="specs"><tbody>${p.specs.map((r) => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</tbody></table>` : '';
+    const delta = (p.delta || []).length ? `<table class="specs"><thead><tr><th>Hạng mục</th><th>${p.deltaHead ? p.deltaHead[0] : 'Gốc'}</th><th>${p.deltaHead ? p.deltaHead[1] : 'Thiết kế mới'}</th></tr></thead><tbody>${
+      p.delta.map((r) => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>` : '';
+    const si = p.si ? `${p.si.intro ? `<p>${p.si.intro}</p>` : ''}${dataTables(p.si.tables)}${p.si.note ? `<p class="note">${p.si.note}</p>` : ''}` : '';
+    const credit = p.credit ? `<div class="credit"><strong>Phạm vi công việc</strong>${p.credit}</div>` : '';
+    const parts = [
+      ['Thông số', `${specs}${credit}`],
+      ['So sánh với thiết kế gốc', delta],
+      ['Bài toán kỹ thuật', block(p.challenges)],
+      ['Matching length &amp; trở kháng', si],
+      ['Kiến trúc &amp; quyết định thiết kế', block(p.decisions)],
+      [p.firmwareTitle || 'Firmware', block(p.firmware)],
+      [p.validationTitle || 'Bring-up &amp; kiểm thử', block(p.validation)],
+      ['Kết quả', p.outcome ? block(p.outcome) + dataTables(p.outcomeTables) : '']
+    ].filter((x) => x[1] && !(SKIP_SEC[p.id] || []).includes(x[0]));
+    const gallery = (p.images || []).filter((im) => !(SKIP[p.id] || []).includes(String(im.src || im).split('/').pop())).map((im) => `<figure><img src="${fix(im.src || im)}" alt=""><figcaption>${im.cap || ''}</figcaption></figure>`).join('');
+    return `<section class="case page-break" id="case-${p.id}">
+      <div class="case-head"><div>
+        <p class="case-meta">${CATS[p.category] || p.category}</p>
+        <h2>${p.title}</h2>
+        <div class="tags">${statusTag(p.status)}${(p.tags || []).map((t) => `<span class="tag">${t}</span>`).join('')}</div>
+        <p class="ov">${p.overview || p.card || ''}</p>
+      </div>${p.thumb ? `<img class="thumb" src="${fix(p.thumb)}" alt="">` : ''}</div>
+      ${parts.map((x, i) => sec(`${i + 1} · ${x[0]}`, x[1])).join('')}
+      ${gallery ? `<div class="sec"><h3>Hình ảnh</h3><div class="gallery">${gallery}</div></div>` : ''}
+    </section>`;
+  };
+
+  document.getElementById('doc').innerHTML = home + featured.map(caseHtml).join('');
+})();
+</script>
+</body>
+</html>
